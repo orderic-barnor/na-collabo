@@ -33,6 +33,8 @@ export type Activity = {
   waitingSince?: string;
   /** Tâche close qu'Annette a relancée : elle sort du repli « terminées ou annulées ». */
   relaunched?: boolean;
+  /** Le statut a changé depuis la dernière visite : sa cellule bascule une fois (signature du tableau). */
+  statusChanged?: boolean;
 };
 
 /**
@@ -176,6 +178,7 @@ export function computeActivity(
       news,
       waitingSince: waiting?.since,
       relaunched: waiting?.relaunched,
+      statusChanged: Boolean(statusEvent),
     });
   }
 
