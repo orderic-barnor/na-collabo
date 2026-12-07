@@ -169,7 +169,13 @@ export function useSubmitShortcut(formRef: RefObject<HTMLFormElement | null>) {
   }, [formRef]);
 }
 
-/** Rappel du raccourci, montré seulement avec un clavier et une souris (voir .kbd-hint). */
+/**
+ * Rappel du raccourci, dans la notation de l'appareil (⌘ sur Mac, Ctrl ailleurs), montré seulement
+ * avec un clavier et une souris (voir .kbd-hint). Rien au premier rendu : le serveur ne connaît pas l'appareil.
+ */
 export function ShortcutHint() {
-  return <span className="kbd-hint meta">ou ⌘/Ctrl + Entrée</span>;
+  const [key, setKey] = useState<string | null>(null);
+  useEffect(() => setKey(/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent) ? "⌘" : "Ctrl"), []);
+  if (!key) return null;
+  return <span className="kbd-hint meta">ou {`${key}\u00a0+\u00a0Entrée`}</span>;
 }

@@ -26,7 +26,7 @@ export type Activity = {
   lastMessage?: Message;
   isNew: boolean;
   /** La nouvelle la plus récente, résumée pour la carte (« Orderic l'a commencée »). */
-  news?: { text: string; at: string };
+  news?: { text: string; short: string; at: string };
   /** Moment de la dernière action d'Orderic (message ou statut), pour trier. */
   latestAt?: string;
   /** Le dernier mot est à Annette et attend une réponse (tâche ouverte, ou relancée après sa clôture). */
@@ -53,13 +53,13 @@ export function awaitingReply(
 export const quote = (s: string) => `«\u00a0${s}\u00a0»`;
 
 const STATUS_EVENT: Partial<
-  Record<StateType, { field: keyof Issue; text: (t: string) => string; note: string }>
+  Record<StateType, { field: keyof Issue; text: (t: string) => string; note: string; short: string }>
 > = {
-  backlog: { field: "triagedAt", text: (t) => `Orderic a prévu ${quote(t)}`, note: "Orderic l'a prévue" },
-  unstarted: { field: "triagedAt", text: (t) => `Orderic a prévu ${quote(t)}`, note: "Orderic l'a prévue" },
-  started: { field: "startedAt", text: (t) => `Orderic a commencé ${quote(t)}`, note: "Orderic l'a commencée" },
-  completed: { field: "completedAt", text: (t) => `Orderic a terminé ${quote(t)}`, note: "Orderic l'a terminée" },
-  canceled: { field: "canceledAt", text: (t) => `${quote(t)} a été annulée`, note: "Elle a été annulée" },
+  backlog: { field: "triagedAt", text: (t) => `Orderic a prévu ${quote(t)}`, note: "Orderic l'a prévue", short: "prévue" },
+  unstarted: { field: "triagedAt", text: (t) => `Orderic a prévu ${quote(t)}`, note: "Orderic l'a prévue", short: "prévue" },
+  started: { field: "startedAt", text: (t) => `Orderic a commencé ${quote(t)}`, note: "Orderic l'a commencée", short: "commencée" },
+  completed: { field: "completedAt", text: (t) => `Orderic a terminé ${quote(t)}`, note: "Orderic l'a terminée", short: "terminée" },
+  canceled: { field: "canceledAt", text: (t) => `${quote(t)} a été annulée`, note: "Elle a été annulée", short: "annulée" },
 };
 
 /** Extrait lisible d'un message markdown, pour une ligne d'aperçu. */
@@ -147,7 +147,9 @@ export function computeActivity(
       );
     else if (statusEvent) events.push(statusEvent);
     const news = newest
-      ? { text: newest.kind === "message" ? `${newest.author} t'a répondu` : status!.note, at: newest.at }
+      ? newest.kind === "message"
+        ? { text: `${newest.author} t'a répondu`, short: "réponse", at: newest.at }
+        : { text: status!.note, short: status!.short, at: newest.at }
       : undefined;
     const waiting = awaitingReply(issue, lastMessage);
     byIssue.set(issue.id, {

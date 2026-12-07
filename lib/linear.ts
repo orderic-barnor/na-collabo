@@ -46,6 +46,10 @@ async function gql<T>(query: string, variables: Record<string, unknown> = {}): P
   return json.data as T;
 }
 
+/** Signature ajoutée par l'app aux demandes d'Annette (voir createIssue). */
+const signedByRequester = (description: string | null | undefined) =>
+  (description ?? "").includes(`_Demandé par ${REQUESTER} via la mini-app._`);
+
 /* ---------- Types ---------- */
 
 export type Project = { id: string; name: string; teamId: string };
@@ -103,7 +107,7 @@ export async function getIssues(projectIds: string[]): Promise<Issue[]> {
     `query ($ids: [ID!]) {
       issues(first: 250, orderBy: updatedAt, filter: { project: { id: { in: $ids } } }) {
         nodes {
-          id identifier title dueDate createdAt updatedAt state { name type } project { id name }
+          id identifier title description dueDate createdAt updatedAt state { name type } project { id name }
           triagedAt startedAt completedAt canceledAt
           labels { nodes { name } }
           latest: comments(first: 3, orderBy: createdAt) { nodes { id body createdAt user { name } } }
@@ -116,7 +120,8 @@ export async function getIssues(projectIds: string[]): Promise<Issue[]> {
     ...issue,
     // Trié ici : on ne dépend pas de l'ordre renvoyé par Linear.
     latestComments: [...latest.nodes].sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
-    viaRequester: labels.nodes.some((l) => l.name === CREATED_BY_LABEL),
+    viaRequester: labels.nodes.some((l) => l.name === CREATED_BY_LABEL) || signedByRequester(issue.description),
+    description: undefined, // lue seulement pour reconnaître l'auteur : la liste n'en a pas besoin
   }));
 }
 
@@ -171,7 +176,11 @@ export const getIssue = cache(async function getIssue(id: string): Promise<(Issu
   if (!issue || !issue.project || !shared.some((p) => p.id === issue.project!.id)) return null; // cloisonnement
   const comments = [...issue.comments.nodes].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   const { labels, ...rest } = issue as typeof issue & { labels: { nodes: { name: string }[] } };
-  return { ...rest, comments, viaRequester: labels.nodes.some((l) => l.name === CREATED_BY_LABEL) };
+  return {
+    ...rest,
+    comments,
+    viaRequester: labels.nodes.some((l) => l.name === CREATED_BY_LABEL) || signedByRequester(rest.description),
+  };
 });
 
 /* ---------- Écriture (création uniquement, jamais de suppression) ---------- */
