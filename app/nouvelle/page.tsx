@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { requireAuth } from "@/lib/auth";
+import { getSharedProjects } from "@/lib/linear";
+import { todayInParis } from "@/lib/forms";
+import { NewTaskForm } from "./NewTaskForm";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Confier une tâche · Nos tâches" };
+
+export default async function NewTask({ searchParams }: { searchParams: Promise<{ projet?: string }> }) {
+  await requireAuth("/nouvelle");
+  const { projet } = await searchParams;
+  const projects = await getSharedProjects();
+  const defaultProjectId = projects.some((p) => p.id === projet) ? projet : undefined;
+
+  return (
+    <>
+      <p>
+        <Link href="/" className="back">
+          ← Nos tâches
+        </Link>
+      </p>
+      <h1>Confier une tâche</h1>
+      <p className="lead">Orderic la recevra tout de suite dans sa liste.</p>
+      <NewTaskForm
+        projects={projects.map(({ id, name }) => ({ id, name }))}
+        today={todayInParis()}
+        defaultProjectId={defaultProjectId}
+      />
+    </>
+  );
+}

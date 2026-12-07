@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T16:45:42.108031+00:00",
+  "title": "Design System: Nos tâches",
+  "extensions": {
+    "colorMeta": {
+      "ink-magenta": {
+        "role": "primary",
+        "displayName": "Magenta d'encre",
+        "canonical": "#c2185b",
+        "tonalRamp": [
+          "oklch(15% 0.067 6)",
+          "oklch(26% 0.106 6)",
+          "oklch(38% 0.144 6)",
+          "oklch(49% 0.182 6)",
+          "oklch(61% 0.182 6)",
+          "oklch(72% 0.144 6)",
+          "oklch(84% 0.106 6)",
+          "oklch(95% 0.067 6)"
+        ]
+      },
+      "cream-paper": {
+        "role": "neutral",
+        "displayName": "Papier crème",
+        "canonical": "#faf8f5",
+        "tonalRamp": [
+          "oklch(15% 0.002 78)",
+          "oklch(26% 0.002 78)",
+          "oklch(38% 0.003 78)",
+          "oklch(49% 0.004 78)",
+          "oklch(61% 0.004 78)",
+          "oklch(72% 0.003 78)",
+          "oklch(84% 0.002 78)",
+          "oklch(95% 0.002 78)"
+        ]
+      },
+      "sheet-white": {
+        "role": "neutral",
+        "displayName": "Feuille blanche",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "ink-black": {
+        "role": "neutral",
+        "displayName": "Encre noire",
+        "canonical": "#1d1b19",
+        "tonalRamp": [
+          "oklch(15% 0.002 68)",
+          "oklch(26% 0.003 68)",
+          "oklch(38% 0.004 68)",
+          "oklch(49% 0.004 68)",
+          "oklch(61% 0.004 68)",
+          "oklch(72% 0.004 68)",
+          "oklch(84% 0.003 68)",
+          "oklch(95% 0.002 68)"
+        ]
+      },
+      "ink-magenta-deep": {
+        "role": "primary",
+        "displayName": "Magenta d'encre, survol",
+        "canonical": "#a3134c",
+        "tonalRamp": [
+          "oklch(15% 0.059 5)",
+          "oklch(26% 0.093 5)",
+          "oklch(38% 0.126 5)",
+          "oklch(49% 0.160 5)",
+          "oklch(61% 0.160 5)",
+          "oklch(72% 0.126 5)",
+          "oklch(84% 0.093 5)",
+          "oklch(95% 0.059 5)"
+        ]
+      },
+      "ink-magenta-tint": {
+        "role": "primary",
+        "displayName": "Magenta d'encre, sélection",
+        "canonical": "#f8dbe6",
+        "tonalRamp": [
+          "oklch(15% 0.012 353)",
+          "oklch(26% 0.018 353)",
+          "oklch(38% 0.025 353)",
+          "oklch(49% 0.032 353)",
+          "oklch(61% 0.032 353)",
+          "oklch(72% 0.025 353)",
+          "oklch(84% 0.018 353)",
+          "oklch(95% 0.012 353)"
+        ]
+      },
+      "paper-mine": {
+        "role": "neutral",
+        "displayName": "Papier d'Annette",
+        "canonical": "#f3efe9",
+        "tonalRamp": [
+          "oklch(15% 0.003 78)",
+          "oklch(26% 0.005 78)",
+          "oklch(38% 0.006 78)",
+          "oklch(49% 0.008 78)",
+          "oklch(61% 0.008 78)",
+          "oklch(72% 0.006 78)",
+          "oklch(84% 0.005 78)",
+          "oklch(95% 0.003 78)"
+        ]
+      },
+      "pencil-grey": {
+        "role": "neutral",
+        "displayName": "Gris crayon",
+        "canonical": "#5f5852",
+        "tonalRamp": [
+          "oklch(15% 0.004 63)",
+          "oklch(26% 0.007 63)",
+          "oklch(38% 0.009 63)",
+          "oklch(49% 0.012 63)",
+          "oklch(61% 0.012 63)",
+          "oklch(72% 0.009 63)",
+          "oklch(84% 0.007 63)",
+          "oklch(95% 0.004 63)"
+        ]
+      },
+      "fold-line": {
+        "role": "neutral",
+        "displayName": "Ligne de pli",
+        "canonical": "#e8e3dd",
+        "tonalRamp": [
+          "oklch(15% 0.003 73)",
+          "oklch(26% 0.005 73)",
+          "oklch(38% 0.007 73)",
+          "oklch(49% 0.009 73)",
+          "oklch(61% 0.009 73)",
+          "oklch(72% 0.007 73)",
+          "oklch(84% 0.005 73)",
+          "oklch(95% 0.003 73)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Contour de champ",
+        "canonical": "#958c84",
+        "tonalRamp": [
+          "oklch(15% 0.005 64)",
+          "oklch(26% 0.008 64)",
+          "oklch(38% 0.011 64)",
+          "oklch(49% 0.014 64)",
+          "oklch(61% 0.014 64)",
+          "oklch(72% 0.011 64)",
+          "oklch(84% 0.008 64)",
+          "oklch(95% 0.005 64)"
+        ]
+      },
+      "status-received-bg": {
+        "role": "status",
+        "displayName": "status received bg",
+        "canonical": "#e6ebf5",
+        "tonalRamp": [
+          "oklch(15% 0.005 264)",
+          "oklch(26% 0.008 264)",
+          "oklch(38% 0.010 264)",
+          "oklch(49% 0.013 264)",
+          "oklch(61% 0.013 264)",
+          "oklch(72% 0.010 264)",
+          "oklch(84% 0.008 264)",
+          "oklch(95% 0.005 264)"
+        ]
+      },
+      "status-received-fg": {
+        "role": "status",
+        "displayName": "status received fg",
+        "canonical": "#3d4f7a",
+        "tonalRamp": [
+          "oklch(15% 0.025 266)",
+          "oklch(26% 0.039 266)",
+          "oklch(38% 0.054 266)",
+          "oklch(49% 0.068 266)",
+          "oklch(61% 0.068 266)",
+          "oklch(72% 0.054 266)",
+          "oklch(84% 0.039 266)",
+          "oklch(95% 0.025 266)"
+        ]
+      },
+      "status-planned-bg": {
+        "role": "status",
+        "displayName": "status planned bg",
+        "canonical": "#ebe7e2",
+        "tonalRamp": [
+          "oklch(15% 0.003 74)",
+          "oklch(26% 0.004 74)",
+          "oklch(38% 0.006 74)",
+          "oklch(49% 0.007 74)",
+          "oklch(61% 0.007 74)",
+          "oklch(72% 0.006 74)",
+          "oklch(84% 0.004 74)",
+          "oklch(95% 0.003 74)"
+        ]
+      },
+      "status-planned-fg": {
+        "role": "status",
+        "displayName": "status planned fg",
+        "canonical": "#4a4541",
+        "tonalRamp": [
+          "oklch(15% 0.003 61)",
+          "oklch(26% 0.005 61)",
+          "oklch(38% 0.007 61)",
+          "oklch(49% 0.009 61)",
+          "oklch(61% 0.009 61)",
+          "oklch(72% 0.007 61)",
+          "oklch(84% 0.005 61)",
+          "oklch(95% 0.003 61)"
+        ]
+      },
+      "status-doing-bg": {
+        "role": "status",
+        "displayName": "status doing bg",
+        "canonical": "#fbecd0",
+        "tonalRamp": [
+          "oklch(15% 0.013 83)",
+          "oklch(26% 0.021 83)",
+          "oklch(38% 0.029 83)",
+          "oklch(49% 0.036 83)",
+          "oklch(61% 0.036 83)",
+          "oklch(72% 0.029 83)",
+          "oklch(84% 0.021 83)",
+          "oklch(95% 0.013 83)"
+        ]
+      },
+      "status-doing-fg": {
+        "role": "status",
+        "displayName": "status doing fg",
+        "canonical": "#7a4a00",
+        "tonalRamp": [
+          "oklch(15% 0.033 68)",
+          "oklch(26% 0.052 68)",
+          "oklch(38% 0.071 68)",
+          "oklch(49% 0.090 68)",
+          "oklch(61% 0.090 68)",
+          "oklch(72% 0.071 68)",
+          "oklch(84% 0.052 68)",
+          "oklch(95% 0.033 68)"
+        ]
+      },
+      "status-done-bg": {
+        "role": "status",
+        "displayName": "status done bg",
+        "canonical": "#e0f0e6",
+        "tonalRamp": [
+          "oklch(15% 0.007 159)",
+          "oklch(26% 0.011 159)",
+          "oklch(38% 0.015 159)",
+          "oklch(49% 0.019 159)",
+          "oklch(61% 0.019 159)",
+          "oklch(72% 0.015 159)",
+          "oklch(84% 0.011 159)",
+          "oklch(95% 0.007 159)"
+        ]
+      },
+      "status-done-fg": {
+        "role": "status",
+        "displayName": "status done fg",
+        "canonical": "#1e5e3a",
+        "tonalRamp": [
+          "oklch(15% 0.029 155)",
+          "oklch(26% 0.046 155)",
+          "oklch(38% 0.063 155)",
+          "oklch(49% 0.080 155)",
+          "oklch(61% 0.080 155)",
+          "oklch(72% 0.063 155)",
+          "oklch(84% 0.046 155)",
+          "oklch(95% 0.029 155)"
+        ]
+      },
+      "status-canceled-bg": {
+        "role": "status",
+        "displayName": "status canceled bg",
+        "canonical": "#efece8",
+        "tonalRamp": [
+          "oklch(15% 0.002 75)",
+          "oklch(26% 0.003 75)",
+          "oklch(38% 0.004 75)",
+          "oklch(49% 0.006 75)",
+          "oklch(61% 0.006 75)",
+          "oklch(72% 0.004 75)",
+          "oklch(84% 0.003 75)",
+          "oklch(95% 0.002 75)"
+        ]
+      },
+      "status-canceled-fg": {
+        "role": "status",
+        "displayName": "status canceled fg",
+        "canonical": "#6b6560",
+        "tonalRamp": [
+          "oklch(15% 0.004 62)",
+          "oklch(26% 0.006 62)",
+          "oklch(38% 0.008 62)",
+          "oklch(49% 0.010 62)",
+          "oklch(61% 0.010 62)",
+          "oklch(72% 0.008 62)",
+          "oklch(84% 0.006 62)",
+          "oklch(95% 0.004 62)"
+        ]
+      },
+      "alert-red": {
+        "role": "status",
+        "displayName": "En retard / erreur",
+        "canonical": "#c62828",
+        "tonalRamp": [
+          "oklch(15% 0.065 27)",
+          "oklch(26% 0.101 27)",
+          "oklch(38% 0.138 27)",
+          "oklch(49% 0.175 27)",
+          "oklch(61% 0.175 27)",
+          "oklch(72% 0.138 27)",
+          "oklch(84% 0.101 27)",
+          "oklch(95% 0.065 27)"
+        ]
+      },
+      "notice-green-bg": {
+        "role": "feedback",
+        "displayName": "notice green bg",
+        "canonical": "#e8f5e9",
+        "tonalRamp": [
+          "oklch(15% 0.007 148)",
+          "oklch(26% 0.011 148)",
+          "oklch(38% 0.015 148)",
+          "oklch(49% 0.019 148)",
+          "oklch(61% 0.019 148)",
+          "oklch(72% 0.015 148)",
+          "oklch(84% 0.011 148)",
+          "oklch(95% 0.007 148)"
+        ]
+      },
+      "notice-green-line": {
+        "role": "feedback",
+        "displayName": "notice green line",
+        "canonical": "#a5d6a7",
+        "tonalRamp": [
+          "oklch(15% 0.028 146)",
+          "oklch(26% 0.043 146)",
+          "oklch(38% 0.059 146)",
+          "oklch(49% 0.075 146)",
+          "oklch(61% 0.075 146)",
+          "oklch(72% 0.059 146)",
+          "oklch(84% 0.043 146)",
+          "oklch(95% 0.028 146)"
+        ]
+      },
+      "error-red-bg": {
+        "role": "feedback",
+        "displayName": "error red bg",
+        "canonical": "#ffebee",
+        "tonalRamp": [
+          "oklch(15% 0.007 7)",
+          "oklch(26% 0.012 7)",
+          "oklch(38% 0.016 7)",
+          "oklch(49% 0.020 7)",
+          "oklch(61% 0.020 7)",
+          "oklch(72% 0.016 7)",
+          "oklch(84% 0.012 7)",
+          "oklch(95% 0.007 7)"
+        ]
+      },
+      "error-red-line": {
+        "role": "feedback",
+        "displayName": "error red line",
+        "canonical": "#ef9a9a",
+        "tonalRamp": [
+          "oklch(15% 0.034 20)",
+          "oklch(26% 0.054 20)",
+          "oklch(38% 0.073 20)",
+          "oklch(49% 0.093 20)",
+          "oklch(61% 0.093 20)",
+          "oklch(72% 0.073 20)",
+          "oklch(84% 0.054 20)",
+          "oklch(95% 0.034 20)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Titre de page",
+        "purpose": "Titre de page et titre d'une tâche (équilibré)."
+      },
+      "section-label": {
+        "displayName": "Intertitre",
+        "purpose": "Nom de projet et « Échanges »."
+      },
+      "body": {
+        "displayName": "Texte",
+        "purpose": "Texte courant, messages, aide."
+      },
+      "label": {
+        "displayName": "Libellé",
+        "purpose": "Libellés et boutons."
+      },
+      "meta": {
+        "displayName": "Méta",
+        "purpose": "Échéance, projet, référence."
+      },
+      "badge": {
+        "displayName": "Pastille",
+        "purpose": "Libellé de statut."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-state",
+        "value": "150ms ease-out",
+        "purpose": "Survol des boutons, cartes et champs. Désactivé si l'utilisateur réduit les animations."
+      },
+      {
+        "name": "pulse",
+        "value": "1.4s ease-in-out infinite",
+        "purpose": "Squelettes de chargement uniquement."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "L'action de l'écran, qui nomme le destinataire.",
+      "html": "<button class=\"ds-btn\">Confier à Orderic</button>",
+      "css": ".ds-btn { min-height: 44px; background: #c2185b; color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; font-weight: 600; cursor: pointer; transition: background-color .15s ease-out; } .ds-btn:hover { background: #a3134c; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid #c2185b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Bouton en cours d'envoi",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Désactivé pendant l'envoi : pas de double tâche.",
+      "html": "<button class=\"ds-btn\" disabled>Envoi en cours…</button>",
+      "css": ".ds-btn { min-height: 44px; background: #c2185b; color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; font-weight: 600; opacity: .6; cursor: progress; }"
+    },
+    {
+      "name": "Carte de tâche",
+      "kind": "card",
+      "refersTo": "task-card",
+      "description": "Titre, statut et échéance ; toute la carte est un lien.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-row\"><strong>Affiche pour l'événement du 20</strong><span class=\"ds-badge\">En cours</span></span><span class=\"ds-meta\">Pour le 20 décembre</span></a>",
+      "css": ".ds-card { display: block; max-width: 600px; background: #fff; border: 1px solid #e8e3dd; border-radius: 12px; padding: 12px 14px; color: #1d1b19; text-decoration: none; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; transition: border-color .15s ease-out; } .ds-card:hover { border-color: #958c84; } .ds-card:focus-visible { outline: 3px solid #c2185b; outline-offset: 2px; } .ds-row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; } .ds-meta { display: block; color: #5f5852; font-size: .9375rem; margin-top: 2px; } .ds-badge { font-size: .875rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: #fbecd0; color: #7a4a00; white-space: nowrap; }"
+    },
+    {
+      "name": "Pastilles de statut",
+      "kind": "chip",
+      "refersTo": "status-badge-doing",
+      "description": "Vocabulaire de la boîte aux lettres, fond clair et texte foncé.",
+      "html": "<span class=\"ds-chips\"><span class=\"ds-b ds-r\">Reçue</span><span class=\"ds-b ds-p\">Prévue</span><span class=\"ds-b ds-d\">En cours</span><span class=\"ds-b ds-t\">Terminée</span><span class=\"ds-b ds-c\">Annulée</span></span>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; font-family: system-ui, -apple-system, sans-serif; } .ds-b { font-size: .875rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; white-space: nowrap; } .ds-r { background: #e6ebf5; color: #3d4f7a; } .ds-p { background: #ebe7e2; color: #4a4541; } .ds-d { background: #fbecd0; color: #7a4a00; } .ds-t { background: #e0f0e6; color: #1e5e3a; } .ds-c { background: #efece8; color: #6b6560; }"
+    },
+    {
+      "name": "Champ avec erreur",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Libellé au-dessus, erreur sous le champ, saisie conservée.",
+      "html": "<label class=\"ds-label\" for=\"ds-t\">Quoi ?</label><input id=\"ds-t\" class=\"ds-input\" aria-invalid=\"true\" placeholder=\"Ex : Affiche pour l'événement du 20\"><p class=\"ds-err\">Écris en quelques mots ce qu'il faut faire.</p>",
+      "css": ".ds-label { display: block; font-weight: 600; margin: 0 0 4px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-input { width: 100%; box-sizing: border-box; min-height: 44px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; padding: 10px 12px; border: 1px solid #958c84; border-radius: 10px; background: #fff; color: #1d1b19; } .ds-input::placeholder { color: #5f5852; } .ds-input[aria-invalid=true] { border-color: #c62828; } .ds-input:focus-visible { outline: 3px solid #c2185b; outline-offset: 2px; } .ds-err { color: #c62828; font-weight: 600; margin: 6px 0 0; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; }"
+    },
+    {
+      "name": "Fil d'échanges",
+      "kind": "custom",
+      "refersTo": "message-from-me",
+      "description": "Deux voix : « Toi » à droite sur papier chaud, Orderic à gauche sur feuille blanche.",
+      "html": "<ol class=\"ds-thread\"><li class=\"ds-msg ds-them\"><p class=\"ds-h\"><strong>Orderic</strong> · hier à 21 h 40</p>Première version envoyée, dis-moi si le <strong>format</strong> te va.</li><li class=\"ds-msg ds-me\"><p class=\"ds-h\"><strong>Toi</strong> · aujourd'hui à 16 h 40</p>Parfait pour moi, juste <em>le logo</em> un peu plus grand.</li></ol>",
+      "css": ".ds-thread { list-style: none; margin: 0; padding: 0; max-width: 600px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-msg { max-width: 88%; border: 1px solid #e8e3dd; border-radius: 12px; padding: 10px 14px; margin: 10px 0; } .ds-them { background: #fff; } .ds-me { margin-left: auto; background: #f3efe9; } .ds-h { margin: 0 0 4px; color: #5f5852; } .ds-h strong { color: #1d1b19; }"
+    },
+    {
+      "name": "Bandeaux de message",
+      "kind": "custom",
+      "description": "Confirmation qui nomme la tâche ; panne expliquée sans jargon.",
+      "html": "<div class=\"ds-ok\"><a href=\"#\">« Affiche du 20 »</a> est bien arrivée. Orderic la voit dans sa liste.</div><div class=\"ds-ko\">La liste d'Orderic ne répond pas pour l'instant. Rien n'est perdu : réessaie dans un moment.</div>",
+      "css": ".ds-ok, .ds-ko { border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-ok { background: #e8f5e9; border: 1px solid #a5d6a7; } .ds-ok a { color: inherit; font-weight: 600; } .ds-ko { background: #ffebee; border: 1px solid #ef9a9a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La boîte aux lettres",
+    "overview": "**Creative North Star: \"La boîte aux lettres\"**\n\nAnnette dépose une demande, puis reçoit des nouvelles. L'app ne doit donner que deux impressions : sa demande est bien arrivée, et elle sait où elle en est. L'interface est sobre et rassurante, et tout tourne autour de l'échange : une pile de lettres sur un papier crème, une seule encre de couleur pour ce qui demande un geste.\n\nLa densité est faible : une colonne étroite (640 px), une tâche par carte, des titres en clair. Rien ne doit rappeler un outil de gestion de projet. Ni tableau, ni filtres, ni colonnes de statut : une liste par projet, les tâches en cours d'abord, le reste replié. L'app est en mode Operate : la clarté prime sur l'expression, et la personnalité tient dans le ton tutoyé et dans l'encre magenta.\n\nLe fil d'échanges est le cœur de la métaphore : deux voix, comme deux correspondants. Les messages d'Annette (« Toi ») sont posés à droite sur un papier plus chaud, ceux d'Orderic à gauche sur une feuille blanche. Tout ce qui vient de Linear et n'a pas de sens pour Annette (identifiant, signature technique, markdown brut) est traduit ou retiré à l'affichage.",
+    "keyCharacteristics": [
+      "Fond crème, feuilles blanches, encre presque noire : une palette chaude, jamais froide.",
+      "Une seule couleur d'action, le magenta d'encre.",
+      "Police système, aucune police web chargée.",
+      "Une colonne de 640 px, pensée d'abord pour le téléphone.",
+      "Plat : des bordures fines plutôt que des ombres."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "Le magenta d'encre est réservé à ce qu'Annette peut faire. Une information, un statut ou une décoration ne le portent jamais.",
+        "section": "colors"
+      },
+      {
+        "name": "The 16px Floor Rule",
+        "body": "Le texte qu'Annette lit ou saisit ne descend jamais sous 16 px. Seules la meta (15 px) et la pastille (14 px) descendent en dessous, et jamais pour une consigne, une erreur, un auteur de message ou une action.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Stack Rule",
+        "body": "Deux niveaux seulement : le papier (fond) et la feuille (carte, champ, description). Aucune troisième couche ni ombre portée.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do réserver le magenta d'encre (#c2185b) aux actions (The One Ink Rule).",
+      "Do rester sur deux niveaux, papier crème et feuille blanche, séparés par une bordure de 1 px en #e8e3dd.",
+      "Do garder une colonne unique de 640 px maximum, qui fonctionne au doigt comme à la souris.",
+      "Do écrire au moins à 16 px tout ce qu'Annette lit ou saisit (The 16px Floor Rule).",
+      "Do accompagner chaque couleur de statut d'un libellé en clair (« En cours », « Terminé »).",
+      "Do donner à chaque contrôle ses états : survol, focus magenta, envoi en cours, erreur sous le champ.",
+      "Do traduire tout ce qui vient de Linear avant de l'afficher : statuts en vocabulaire de boîte aux lettres, dates en toutes lettres, markdown rendu, signature retirée."
+    ],
+    "donts": [
+      "Don't revenir à des pastilles pleines à texte blanc : les anciennes (ambre, gris, vert) échouaient toutes au contraste de 4,5:1.",
+      "Don't utiliser la ligne de pli (#e8e3dd) comme bordure de champ : 1,3:1, invisible.",
+      "Don't ajouter d'ombres, de dégradés ou de troisième niveau de surface.",
+      "Don't introduire une seconde couleur d'accent ni de police web sans raison produit.",
+      "Don't montrer le vocabulaire de Linear (ticket, issue, statut Linear) dans l'interface.",
+      "Don't transformer la liste en tableau, en vue en colonnes ou en écran à filtres : c'est une boîte aux lettres, pas un outil de gestion de projet."
+    ]
+  }
+}
