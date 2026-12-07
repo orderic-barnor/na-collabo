@@ -48,7 +48,7 @@ p, li, dd, .hint, .meta, summary { text-wrap: pretty; }
 .lead { margin: 0 0 16px; }
 .meta { color: var(--muted); font-size: .9375rem; }
 .hint { margin: 0 0 6px; color: var(--muted); }
-.ref { margin-top: 40px; color: var(--muted); font-size: .9375rem; }
+.ref { margin: 40px 0 0; color: var(--muted); font-size: .9375rem; }
 
 /* ---------- Boutons et liens d'action ---------- */
 .btn { display: inline-block; min-height: 44px; background: var(--accent); color: #fff; border: 0; border-radius: var(--radius-control); padding: 10px 16px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .15s ease-out; }
@@ -174,8 +174,7 @@ details summary .badge.new { margin-left: 8px; }
 .btn-quiet:hover { border-color: var(--text); }
 
 /* ---------- Aide : statuts expliqués ---------- */
-.status-help { margin: 0 0 8px; }
-.status-help summary { margin: 0; }
+.status-help { margin-top: 32px; }
 .status-help dl { margin: 0; padding: 4px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
 .status-help dl > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 10px; align-items: baseline; padding: 8px 0; }
 .status-help dl > div + div { border-top: 1px solid var(--line); }

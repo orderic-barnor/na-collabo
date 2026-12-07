@@ -97,6 +97,11 @@ export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; en
       <CommentForm issueId={t.id} closedAs={isOpen(t.state.type) ? undefined : s.label.toLowerCase()} />
 
       <p className="ref">Si tu en parles à Orderic, c'est la tâche {t.identifier}.</p>
+      <p>
+        <Link href="/" className="back">
+          ← Revenir à nos tâches
+        </Link>
+      </p>
     </>
   );
 }
