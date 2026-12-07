@@ -6,11 +6,20 @@ import { STATUS, dueLabel, formatDateTime, formatDay, isOpen, statusSince, waiti
 import { FlashCleanup } from "../../ui/FlashCleanup";
 import { RichText } from "../../ui/RichText";
 import { CommentForm } from "./CommentForm";
-import { MarkSeen, RefreshOnReturn } from "../../ui/SeenTracker";
+import { MarkSeen, RefreshOnReturn, ScrollToNew } from "../../ui/SeenTracker";
 import { awaitingReply } from "@/lib/activity";
 
 /** Affichage d'une tâche, sans chargement de données (réutilisable avec des données d'exemple). */
-export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; envoye?: string }) {
+export function TaskView({
+  t,
+  envoye,
+  readUntil,
+}: {
+  t: Issue & { comments: Comment[] };
+  envoye?: string;
+  /** Repère de lecture (ms) : les messages d'Orderic arrivés après sont précédés de « Nouveau ». */
+  readUntil?: number;
+}) {
   const s = STATUS[t.state.type];
   const due = dueLabel(t.dueDate, t.state.type);
   const since = statusSince(t);
@@ -22,6 +31,13 @@ export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; en
   const lastMsg = messages[last];
   const awaiting = awaitingReply(t, lastMsg);
   const waiting = awaiting ? waitingFor(awaiting.since) : null;
+  // Où reprendre la lecture : premier message d'Orderic postérieur au repère et au dernier mot d'Annette.
+  let lastMineIdx = -1;
+  messages.forEach((m, i) => m.fromMe && (lastMineIdx = i));
+  const firstNew =
+    readUntil === undefined
+      ? -1
+      : messages.findIndex((m, i) => i > lastMineIdx && !m.fromMe && Date.parse(m.createdAt) > readUntil);
 
   return (
     <>
@@ -75,7 +91,12 @@ export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; en
             {mine ? `Demande sans détails, confiée ${formatDay(t.createdAt)}.` : `Ajoutée par Orderic ${formatDay(t.createdAt)}, sans détails.`}
           </li>
         )}
-        {messages.map((m, i) => (
+        {messages.map((m, i) => [
+          i === firstNew && (
+            <li key="nouveau" id="nouveau" className="thread-new">
+              <span>Nouveau depuis ta dernière visite</span>
+            </li>
+          ),
           <li
             key={m.id}
             className={`message ${m.fromMe ? "from-me" : "from-them"}`}
@@ -86,9 +107,10 @@ export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; en
               <span className="to">{m.fromMe ? " → Orderic" : " → toi"}</span> · {formatDateTime(m.createdAt)}
             </p>
             <RichText>{m.text}</RichText>
-          </li>
-        ))}
+          </li>,
+        ])}
       </ol>
+      {firstNew >= 0 && !envoye && <ScrollToNew id="nouveau" />}
       {waiting && !envoye && (
         <p className="meta waiting">
           {awaiting?.relaunched ? "Ta relance n'a pas encore de réponse d'Orderic" : "Pas encore de réponse d'Orderic"}, {waiting}.

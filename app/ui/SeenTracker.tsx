@@ -102,3 +102,13 @@ export function RefreshOnReturn() {
   }, [router]);
   return null;
 }
+
+/** À l'ouverture d'une tâche : amène la lecture au premier message nouveau (sauf lien vers une ancre précise). */
+export function ScrollToNew({ id }: { id: string }) {
+  useEffect(() => {
+    if (window.location.hash) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+  }, [id]);
+  return null;
+}

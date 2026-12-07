@@ -52,6 +52,13 @@ export function awaitingReply(
 /** Guillemets français avec espaces insécables : jamais de « » » seul en début de ligne. */
 export const quote = (s: string) => `«\u00a0${s}\u00a0»`;
 
+/** Titre raccourci au mot, pour qu'une ligne de nouvelle garde son guillemet fermant. */
+export function clip(title: string, max = 42) {
+  if (title.length <= max) return title;
+  const cut = title.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(" ") > 20 ? cut.lastIndexOf(" ") : max).replace(/[,;:.\s]+$/, "") + "…";
+}
+
 const STATUS_EVENT: Partial<
   Record<StateType, { field: keyof Issue; text: (t: string) => string; note: string; short: string }>
 > = {
@@ -70,6 +77,16 @@ function excerpt(markdown: string, max = 60) {
     .replace(/\s+/g, " ")
     .trim();
   return plain.length > max ? plain.slice(0, max - 1).trimEnd() + "…" : plain;
+}
+
+type CookieJar = { get(name: string): { value: string } | undefined };
+
+/** Repère de lecture d'une tâche sur cet appareil (ms) : sa dernière ouverture, ou le repère général. */
+export function readUntil(issueId: string, cookies: CookieJar): number {
+  const seen = parseSeen(cookies.get(SEEN_COOKIE)?.value);
+  const baselineRaw = Number(cookies.get(BASELINE_COOKIE)?.value);
+  const baseline = Number.isFinite(baselineRaw) && baselineRaw > 0 ? baselineRaw * 1000 : Date.now() - CATCH_UP_MS;
+  return Math.max(seen.get(seenKey(issueId)) ?? 0, baseline);
 }
 
 export function computeActivity(
@@ -127,7 +144,7 @@ export function computeActivity(
         title: issue.title,
         at: statusAt,
         kind: "status",
-        text: status.text(issue.title),
+        text: status.text(clip(issue.title)),
         author: "Orderic",
         sortAt: statusAt,
       });
@@ -142,7 +159,7 @@ export function computeActivity(
     if (message)
       events.push(
         statusEvent
-          ? { ...message, also: { text: status!.note, at: statusEvent.at }, sortAt: newest.at }
+          ? { ...message, also: { text: status!.short, at: statusEvent.at }, sortAt: newest.at }
           : message
       );
     else if (statusEvent) events.push(statusEvent);

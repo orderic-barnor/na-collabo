@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { quote, type Event } from "@/lib/activity";
+import { clip, quote, type Event } from "@/lib/activity";
 import { formatDateTime } from "@/lib/status";
 import { MarkAllSeenButton } from "./SeenTracker";
 
@@ -30,7 +30,7 @@ export function WhatsNew({ events, restInCollapsed }: { events: Event[]; restInC
             <Link className="event-line stretched" href={`/tache/${e.issueId}`}>
               {e.kind === "message" ? (
                 <>
-                  <strong>{e.author} t'a répondu</strong> sur {quote(e.title)}
+                  <strong>{e.author} t'a répondu</strong> sur {quote(clip(e.title))}
                 </>
               ) : (
                 <strong>{e.text}</strong>
