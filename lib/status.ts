@@ -21,7 +21,7 @@ export const STATUS: Record<StateType, { label: string; cls: string; explain: st
     cls: "planned",
     explain: "Orderic l'a prévue dans sa liste. Le travail n'a pas encore commencé.",
   },
-  started: { label: "En cours", cls: "doing", explain: "Orderic y travaille en ce moment." },
+  started: { label: "En cours", cls: "doing", explain: "Orderic l'a commencée." },
   completed: { label: "Terminée", cls: "done", explain: "Orderic a terminé cette tâche." },
   canceled: { label: "Annulée", cls: "canceled", explain: "Cette tâche a été annulée." },
 };
@@ -66,12 +66,12 @@ export function formatDateTime(iso: string) {
   const date = new Date(iso);
   const time = date
     .toLocaleTimeString("fr-FR", { timeZone: TZ, hour: "numeric", minute: "2-digit" })
-    .replace(":", " h ");
+    .replace(":", "\u00a0h\u00a0"); // « 14 h 05 » ne se coupe jamais en fin de ligne
   const day = parisDay(date);
   const today = parisDay();
   const yesterday = parisDay(new Date(Date.now() - 86_400_000));
-  if (day === today) return `aujourd'hui à ${time}`;
-  if (day === yesterday) return `hier à ${time}`;
+  if (day === today) return `aujourd'hui\u00a0à\u00a0${time}`;
+  if (day === yesterday) return `hier\u00a0à\u00a0${time}`;
   const sameYear = day.slice(0, 4) === today.slice(0, 4);
   const dayLabel = date.toLocaleDateString("fr-FR", {
     timeZone: TZ,
@@ -79,5 +79,53 @@ export function formatDateTime(iso: string) {
     month: "long",
     ...(sameYear ? {} : { year: "numeric" }),
   });
-  return `${premier(dayLabel)} à ${time}`;
+  return `${premier(dayLabel)}\u00a0à\u00a0${time}`;
+}
+
+/** Échéance d'une carte ou d'une tâche : le souhait d'Annette, dit sans reproche quand il est passé. */
+export function dueLabel(dueDate: string | null, state: StateType) {
+  if (!dueDate) return null;
+  const late = isLate(dueDate, state);
+  return { late, text: late ? `Pour le ${formatDate(dueDate)}, c'est passé` : `Pour le ${formatDate(dueDate)}` };
+}
+
+/** Jour d'un horodatage → « aujourd'hui », « hier », « le 3 décembre ». */
+export function formatDay(iso: string) {
+  const date = new Date(iso);
+  const day = parisDay(date);
+  const today = parisDay();
+  if (day === today) return "aujourd'hui";
+  if (day === parisDay(new Date(Date.now() - 86_400_000))) return "hier";
+  const sameYear = day.slice(0, 4) === today.slice(0, 4);
+  return `le\u00a0${premier(
+    date.toLocaleDateString("fr-FR", { timeZone: TZ, day: "numeric", month: "long", ...(sameYear ? {} : { year: "numeric" }) })
+  )}`;
+}
+
+/** Depuis quand un message attend sa réponse : « depuis 5 heures », « depuis hier », « depuis 3 jours ». */
+export function waitingFor(iso: string) {
+  const hours = (Date.now() - Date.parse(iso)) / 3_600_000;
+  if (hours < 1) return null;
+  if (hours < 24) return `depuis ${Math.floor(hours)}\u00a0heure${hours >= 2 ? "s" : ""}`;
+  const days = Math.floor(hours / 24);
+  return days === 1 ? "depuis hier" : `depuis ${days}\u00a0jours`;
+}
+
+/** Moment où la tâche est entrée dans son statut actuel (pour « depuis le 3 décembre »). */
+export function statusSince(t: {
+  state: { type: StateType };
+  createdAt: string;
+  triagedAt?: string | null;
+  startedAt?: string | null;
+  completedAt?: string | null;
+  canceledAt?: string | null;
+}) {
+  switch (t.state.type) {
+    case "started": return t.startedAt ?? null;
+    case "completed": return t.completedAt ?? null;
+    case "canceled": return t.canceledAt ?? null;
+    case "backlog":
+    case "unstarted": return t.triagedAt ?? null;
+    default: return t.createdAt;
+  }
 }

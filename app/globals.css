@@ -4,6 +4,7 @@
   --bg: #faf8f5;            /* papier crème */
   --card: #fff;             /* feuille blanche */
   --paper-mine: #f3efe9;    /* les messages d'Annette */
+  --paper-mine-edge: #e3dcd3;
   --text: #1d1b19;          /* encre noire */
   --muted: #5f5852;         /* gris crayon : 6,6:1 sur crème */
   --line: #e8e3dd;          /* ligne de pli : décor (cartes) */
@@ -20,6 +21,7 @@
   --done-bg: #e0f0e6;     --done-fg: #1e5e3a;
   --canceled-bg: #efece8; --canceled-fg: #6b6560;
 
+  --radius-small: 4px;      /* anneau de focus, code en ligne */
   --radius-control: 10px;
   --radius-card: 12px;
   color-scheme: light;
@@ -33,12 +35,13 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 syst
 main { max-width: 640px; margin: 0 auto; padding: 20px 16px 60px; }
 
 h1 { font-size: 1.4rem; line-height: 1.3; margin: 0 0 6px; text-wrap: balance; }
-h2 { font-size: 1rem; margin: 32px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+h2 { font-size: 1.0625rem; line-height: 1.35; margin: 32px 0 8px; color: var(--text); font-weight: 700; }
 a { color: inherit; text-underline-offset: 2px; }
 p { margin: 0 0 12px; }
+p, li, dd, .hint, .meta, summary { text-wrap: pretty; }
 
 /* Focus clavier visible partout, dans l'encre de l'app */
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-small); }
 .card:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .toggle:focus-visible { border-radius: var(--radius-control); }
 
 .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 6px; }
@@ -55,8 +58,9 @@ p { margin: 0 0 12px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 20px 0 0; }
 .back { display: inline-block; padding: 10px 0; color: var(--muted); text-decoration: none; }
 .back:hover { color: var(--text); text-decoration: underline; }
-.add-here { flex: none; display: inline-block; padding: 10px 0; color: var(--accent); font-weight: 600; text-decoration: none; }
-.add-here:hover { text-decoration: underline; }
+/* Lien secondaire : gris au repos (une seule encre magenta par écran), magenta au survol. */
+.add-here { flex: none; display: inline-block; padding: 10px 0; color: var(--muted); font-weight: 600; text-decoration: none; }
+.add-here:hover { color: var(--accent); text-decoration: underline; }
 .link-button { background: none; border: 0; padding: 10px 0; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
 .link-button:hover { color: var(--text); }
 .logout { margin-top: 48px; }
@@ -64,10 +68,15 @@ p { margin: 0 0 12px; }
 /* ---------- Liste ---------- */
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 32px 0 8px; }
 .section-head h2 { margin: 0; }
-.card { display: block; min-height: 48px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 12px 14px; margin-bottom: 8px; text-decoration: none; transition: border-color .15s ease-out; }
+.card { position: relative; display: block; min-height: 48px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 12px 14px; margin-bottom: 8px; text-decoration: none; transition: border-color .15s ease-out; }
 .card:hover { border-color: var(--field-line); }
 .card .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.card strong { overflow-wrap: anywhere; }
+.card-title { font-weight: 700; text-decoration: none; overflow-wrap: anywhere; text-wrap: balance; }
+.card:hover .card-title { text-decoration: underline; }
+/* Lien étiré : le nom du lien reste court (le titre), la zone cliquable couvre tout le bloc. */
+.stretched::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.stretched:focus-visible { outline: none; }
+.card:has(.stretched:focus-visible), .whats-new li:has(.stretched:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-control); }
 .card .meta { margin-top: 2px; }
 details summary { cursor: pointer; color: var(--muted); padding: 10px 0; margin: 12px 0 4px; }
 details summary:hover { color: var(--text); }
@@ -79,7 +88,8 @@ details summary:hover { color: var(--text); }
 .badge.doing { background: var(--doing-bg); color: var(--doing-fg); }
 .badge.done { background: var(--done-bg); color: var(--done-fg); }
 .badge.canceled { background: var(--canceled-bg); color: var(--canceled-fg); }
-.late { color: var(--alert); font-weight: 600; }
+/* Échéance passée : dite en toutes lettres, à l'encre noire (le rouge sonnait comme un reproche). */
+.late { color: var(--text); font-weight: 600; }
 .status-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 8px 0 4px; }
 
 /* ---------- Messages de l'app ---------- */
@@ -111,11 +121,14 @@ textarea { min-height: 110px; resize: vertical; }
 .rich h3 { font-size: 1rem; margin: 1em 0 .4em; }
 .rich a { color: var(--accent); }
 .rich a:hover { color: var(--accent-deep); }
-.rich code { font-size: .9em; background: var(--bg); padding: 1px 4px; border-radius: 4px; }
+.rich code { font-size: .9em; background: var(--bg); padding: 1px 4px; border-radius: var(--radius-small); }
 .rich hr { border: 0; border-top: 1px solid var(--line); }
 .thread { list-style: none; margin: 0; padding: 0; }
 .message { max-width: 88%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 10px 14px; margin: 10px 0; overflow-wrap: anywhere; }
-.message.from-me { margin-left: auto; background: var(--paper-mine); }
+.message.from-me { margin-left: auto; background: var(--paper-mine); border-color: var(--paper-mine-edge); }
+/* La voix d'Orderic : feuille blanche au contour plus net ; celle d'Annette : papier chaud, à droite. */
+.message.from-them { border-color: var(--field-line); }
+.message-head .to { color: var(--muted); font-weight: 400; }
 .message-head { margin: 0 0 4px; color: var(--muted); }
 .message-head strong { color: var(--text); }
 :target { scroll-margin-top: 24px; }
@@ -129,3 +142,76 @@ textarea { min-height: 110px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Nouvelles : « Ce qui a bougé », pastille Nouveau, dernier échange ---------- */
+.badge.new { background: var(--text); color: #fff; }
+details summary .badge.new { margin-left: 8px; }
+.card.is-new { border-color: var(--field-line); }
+.last-message { margin-top: 4px; }
+.last-message .badge.new { padding: 1px 8px; margin-right: 2px; }
+.whats-new { margin: 20px 0 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 4px 14px; }
+.whats-new h2 { margin: 12px 0 4px; }
+.whats-new ul { list-style: none; margin: 0; padding: 0; }
+.whats-new li { position: relative; padding: 10px 0; }
+.whats-new li + li { border-top: 1px solid var(--line); }
+.whats-new a { text-decoration: none; }
+.whats-new li:hover .event-line { text-decoration: underline; }
+.event-line, .event-quote, .event-time { display: block; }
+.event-quote { color: var(--text); overflow-wrap: anywhere; }
+.event-time { color: var(--muted); font-size: .9375rem; }
+.event-line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.whats-new-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; margin: 0; border-top: 1px solid var(--line); }
+.whats-new-foot .link-button { min-height: 44px; }
+.whats-new-empty { margin: 16px 0 8px; }
+@media (max-width: 599px) {
+  .event-quote { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ---------- Harden 2 : brouillon retrouvé, déconnexion confirmée ---------- */
+.draft-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 12px 0 0; padding: 4px 14px; background: var(--paper-mine); border-radius: var(--radius-control); color: var(--muted); }
+.draft-note .link-button { min-height: 44px; padding: 10px 0; }
+.logout-confirm { max-width: 420px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.logout-confirm .actions { margin-top: 4px; }
+.btn-quiet { min-height: 44px; padding: 10px 16px; font: inherit; font-weight: 600; color: var(--text); background: var(--card); border: 1px solid var(--field-line); border-radius: var(--radius-control); cursor: pointer; }
+.btn-quiet:hover { border-color: var(--text); }
+
+/* ---------- Aide : statuts expliqués ---------- */
+.status-help { margin: 0 0 8px; }
+.status-help summary { margin: 0; }
+.status-help dl { margin: 0; padding: 4px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.status-help dl > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 10px; align-items: baseline; padding: 8px 0; }
+.status-help dl > div + div { border-top: 1px solid var(--line); }
+.status-help dd { margin: 0; }
+
+/* ---------- Adapt 2 : action principale à portée du pouce sur téléphone ---------- */
+/* Une bande de papier à plat (pas d'ombre : le système n'a que deux niveaux). */
+.thumb-bar { display: contents; }
+@media (max-width: 599px) {
+  .thumb-bar {
+    display: block; position: fixed; z-index: 10; left: 0; right: 0; bottom: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 1px solid var(--line);
+  }
+  .thumb-bar .btn { display: block; width: 100%; max-width: 608px; margin: 0 auto; text-align: center; min-height: 48px; padding: 12px 16px; }
+  main:has(.thumb-bar) { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- Polish 2 : rythme du texte ---------- */
+.nowrap { white-space: nowrap; }
+
+/* ---------- Critique 3 : projets en choix visibles, fil, raccourci ---------- */
+.choices { border: 0; padding: 0; margin: 16px 0 0; min-width: 0; }
+.choices legend { padding: 0; margin: 0 0 4px; font-weight: 600; }
+form label.choice { display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 0 0 8px; padding: 10px 14px; font-weight: 400; background: var(--card); border: 1px solid var(--field-line); border-radius: var(--radius-control); cursor: pointer; transition: border-color .15s ease-out; }
+.choice:hover { border-color: var(--muted); }
+.choice:has(:checked) { border-color: var(--text); font-weight: 600; }
+.choice input { width: 20px; height: 20px; min-height: 0; margin: 0; flex: none; }
+.choice:has([aria-invalid="true"]) { border-color: var(--alert); }
+.choice input:focus-visible { outline-offset: 3px; }
+.empty-project { margin: 0 0 8px; }
+.empty-project .add-here { padding: 10px 0; }
+.thread-note { margin: 10px 0; }
+.waiting { margin: 4px 0 0; text-align: right; }
+.status-line .meta { white-space: nowrap; }
+.kbd-hint { display: none; }
+@media (hover: hover) and (pointer: fine) { .kbd-hint { display: inline; } }

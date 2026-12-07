@@ -4,10 +4,10 @@ export default function NotFound() {
   return (
     <>
       <h1>Page introuvable</h1>
-      <p>Cette page n'existe pas.</p>
+      <p>On ne trouve rien à cette adresse. Le lien est peut-être incomplet ou ancien.</p>
       <p>
         <Link href="/" className="back">
-          ← Nos tâches
+          ← Revenir à nos tâches
         </Link>
       </p>
     </>

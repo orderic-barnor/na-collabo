@@ -1,21 +1,63 @@
 import Link from "next/link";
 import type { Issue } from "@/lib/linear";
-import { STATUS, formatDate, isLate } from "@/lib/status";
+import type { Activity } from "@/lib/activity";
+import { STATUS, dueLabel, formatDateTime, isOpen, waitingFor } from "@/lib/status";
 
-export function TaskCard({ t }: { t: Issue }) {
+/**
+ * Une tâche dans la liste. Le lien ne porte que le titre (nom court au lecteur d'écran),
+ * mais sa zone cliquable couvre toute la carte.
+ *  - `inSummary` : la nouvelle est déjà racontée dans « Ce qui a bougé » ; la carte ne la répète pas.
+ *  - `justSent` : la tâche qu'Annette vient de confier, repérable dans la liste.
+ */
+export function TaskCard({
+  t,
+  activity,
+  inSummary,
+  justSent,
+}: {
+  t: Issue;
+  activity?: Activity;
+  inSummary?: boolean;
+  justSent?: boolean;
+}) {
   const s = STATUS[t.state.type];
-  const late = isLate(t.dueDate, t.state.type);
+  const due = dueLabel(t.dueDate, t.state.type);
+  const last = activity?.lastMessage;
+  const news = activity?.news;
+  const waiting = last?.fromMe && isOpen(t.state.type) ? waitingFor(last.createdAt) : null;
+  const marked = activity?.isNew || justSent;
+
   return (
-    <Link className="card" href={`/tache/${t.id}`}>
+    <article className={marked ? "card is-new" : "card"}>
       <div className="row">
-        <strong>{t.title}</strong>
+        <Link className="card-title stretched" href={`/tache/${t.id}`}>
+          {t.title}
+        </Link>
         <span className={`badge ${s.cls}`}>{s.label}</span>
       </div>
-      {t.dueDate && (
-        <div className={late ? "meta late" : "meta"}>
-          {late ? `Prévue pour le ${formatDate(t.dueDate)}, en retard` : `Pour le ${formatDate(t.dueDate)}`}
+      {due && <div className={due.late ? "meta late" : "meta"}>{due.text}</div>}
+      {justSent ? (
+        <div className="meta last-message">
+          <span className="badge new">Envoyée</span> à l'instant
         </div>
+      ) : news ? (
+        <div className="meta last-message">
+          <span className="badge new">Nouveau</span>
+          {inSummary ? " " : ` ${news.text} · `}
+          <span className="nowrap">{formatDateTime(news.at)}</span>
+        </div>
+      ) : (
+        last && (
+          <div className="meta last-message">
+            {last.fromMe
+              ? waiting
+                ? `Ton message attend sa réponse · ${waiting}`
+                : "Ton dernier message · "
+              : `${last.author} t'a répondu · `}
+            {!waiting && <span className="nowrap">{formatDateTime(last.createdAt)}</span>}
+          </div>
+        )
       )}
-    </Link>
+    </article>
   );
 }
