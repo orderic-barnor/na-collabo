@@ -163,9 +163,7 @@ details summary .badge.new { margin-left: 8px; }
 .whats-new-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; margin: 0; border-top: 1px solid var(--line); }
 .whats-new-foot .link-button { min-height: 44px; }
 .whats-new-empty { margin: 16px 0 8px; }
-@media (max-width: 599px) {
-  .event-quote { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-}
+
 
 /* ---------- Harden 2 : brouillon retrouvé, déconnexion confirmée ---------- */
 .draft-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 12px 0 0; padding: 4px 14px; background: var(--paper-mine); border-radius: var(--radius-control); color: var(--muted); }

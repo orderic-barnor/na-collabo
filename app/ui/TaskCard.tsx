@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Issue } from "@/lib/linear";
 import type { Activity } from "@/lib/activity";
-import { STATUS, dueLabel, formatDateTime, isOpen, waitingFor } from "@/lib/status";
+import { STATUS, dueLabel, formatDateTime, waitingFor } from "@/lib/status";
 
 /**
  * Une tâche dans la liste. Le lien ne porte que le titre (nom court au lecteur d'écran),
@@ -24,7 +24,7 @@ export function TaskCard({
   const due = dueLabel(t.dueDate, t.state.type);
   const last = activity?.lastMessage;
   const news = activity?.news;
-  const waiting = last?.fromMe && isOpen(t.state.type) ? waitingFor(last.createdAt) : null;
+  const waiting = activity?.waitingSince ? waitingFor(activity.waitingSince) : null;
   const marked = activity?.isNew || justSent;
 
   return (
@@ -51,7 +51,7 @@ export function TaskCard({
           <div className="meta last-message">
             {last.fromMe
               ? waiting
-                ? `Ton message attend sa réponse · ${waiting}`
+                ? `${activity?.relaunched ? "Ta relance" : "Ton message"} attend sa réponse · ${waiting}`
                 : "Ton dernier message · "
               : `${last.author} t'a répondu · `}
             {!waiting && <span className="nowrap">{formatDateTime(last.createdAt)}</span>}

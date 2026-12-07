@@ -21,6 +21,9 @@ export function todayInParis(): string {
 export const LINEAR_DOWN =
   "La liste d'Orderic ne répond pas pour l'instant. Rien n'est perdu : réessaie dans un moment.";
 
+/** Projet retiré du partage pendant la saisie : la liste des projets doit être relue. */
+export const PROJECT_GONE = "Ce projet n'est plus partagé avec toi. Choisis-en un autre.";
+
 /** Clés des brouillons gardés sur l'appareil (localStorage). */
 export const NEW_TASK_DRAFT = "brouillon:nouvelle";
 export const commentDraftKey = (issueId: string) => `brouillon:message:${issueId}`;

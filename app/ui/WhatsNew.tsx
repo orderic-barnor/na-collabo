@@ -39,7 +39,7 @@ export function WhatsNew({ events }: { events: Event[] }) {
             {e.kind === "message" && <span className="event-quote">{quote(e.text)}</span>}
             <span className="event-time">
               {formatDateTime(e.at)}
-              {e.also && ` · ${e.also}`}
+              {e.also && ` · ${e.also.text} ${formatDateTime(e.also.at)}`}
             </span>
           </li>
         ))}

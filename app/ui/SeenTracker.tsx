@@ -1,8 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { startTransition, useEffect } from "react";
-import { ensureBaseline, markAllSeen, markSeen } from "@/lib/seen";
+import { startTransition, useEffect, useRef, useState } from "react";
+import { ensureBaseline, markAllSeen, markSeen, restoreBaseline } from "@/lib/seen";
+
+/** Signal entre le bouton (dans « Ce qui a bougé », qui disparaît) et l'annonce (qui reste en place). */
+const ALL_SEEN = "tout-vu";
 
 /** Posé sur une page de tâche : la tâche est « vue », sa pastille « Nouveau » disparaît. */
 export function MarkSeen({ issueId }: { issueId: string }) {
@@ -24,12 +27,60 @@ export function MarkAllSeenButton() {
       type="button"
       className="link-button"
       onClick={() => {
-        markAllSeen();
+        const previous = markAllSeen();
+        window.dispatchEvent(new CustomEvent(ALL_SEEN, { detail: previous ?? null }));
         startTransition(() => router.refresh());
       }}
     >
       Tout marquer comme vu
     </button>
+  );
+}
+
+/**
+ * Après « Tout marquer comme vu » : une annonce qui reçoit le focus (le bouton vient de disparaître)
+ * et 8 secondes pour se raviser, comme pour le brouillon.
+ */
+export function AllSeenNotice() {
+  const router = useRouter();
+  const [previous, setPrevious] = useState<{ value: string | undefined } | null>(null);
+  const ref = useRef<HTMLParagraphElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => {
+    const onAllSeen = (e: Event) => {
+      setPrevious({ value: (e as CustomEvent<string | null>).detail ?? undefined });
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setPrevious(null), 8000);
+    };
+    window.addEventListener(ALL_SEEN, onAllSeen);
+    return () => {
+      window.removeEventListener(ALL_SEEN, onAllSeen);
+      clearTimeout(timer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (previous) ref.current?.focus();
+  }, [previous]);
+
+  if (!previous) return null;
+  return (
+    <p ref={ref} tabIndex={-1} className="draft-note all-seen" role="status">
+      C'est noté, tout est marqué comme vu.{" "}
+      <button
+        type="button"
+        className="link-button"
+        onClick={() => {
+          restoreBaseline(previous.value);
+          setPrevious(null);
+          clearTimeout(timer.current);
+          startTransition(() => router.refresh());
+        }}
+      >
+        Annuler
+      </button>
+    </p>
   );
 }
 
