@@ -35,7 +35,13 @@ export function TaskCard({
         </Link>
         <span className={`badge ${s.cls}`}>{s.label}</span>
       </div>
-      {due && <div className={due.late ? "meta late" : "meta"}>{due.text}</div>}
+      {(due || t.viaRequester === false) && (
+        <div className="meta">
+          {due && <span className={due.late ? "late" : undefined}>{due.text}</span>}
+          {due && t.viaRequester === false && " · "}
+          {t.viaRequester === false && "Ajoutée par Orderic"}
+        </div>
+      )}
       {justSent ? (
         <div className="meta last-message">
           <span className="badge new">Envoyée</span> à l'instant
@@ -43,7 +49,7 @@ export function TaskCard({
       ) : news ? (
         <div className="meta last-message">
           <span className="badge new">Nouveau</span>
-          {inSummary ? " " : ` ${news.text} · `}
+          {inSummary ? ` ${news.short} · ` : ` ${news.text} · `}
           <span className="nowrap">{formatDateTime(news.at)}</span>
         </div>
       ) : (

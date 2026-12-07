@@ -15,7 +15,7 @@ export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; en
   const due = dueLabel(t.dueDate, t.state.type);
   const since = statusSince(t);
   const description = cleanDescription(t.description);
-  const mine = descriptionIsMine(t.description);
+  const mine = t.viaRequester ?? descriptionIsMine(t.description);
   const messages = t.comments.map(toMessage);
   const last = messages.length - 1;
   // Le dernier mot est à Annette et la tâche est ouverte : on dit depuis quand elle attend.
@@ -42,7 +42,7 @@ export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; en
         </span>
       </div>
       <p className="meta">
-        {t.project?.name} · confiée {formatDay(t.createdAt)}
+        {t.project?.name} · {mine === false ? "ajoutée par Orderic" : "confiée"} {formatDay(t.createdAt)}
         {due && (
           <>
             {" · "}
@@ -57,13 +57,23 @@ export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; en
         {description ? (
           <li className={`message ${mine ? "from-me" : "from-them"}`}>
             <p className="message-head">
-              <strong>{mine ? "Toi" : "Orderic"}</strong>
-              <span className="to">{mine ? " → Orderic" : " → toi"}</span> · la demande, {formatDateTime(t.createdAt)}
+              {mine ? (
+                <>
+                  <strong>Toi</strong>
+                  <span className="to"> → Orderic</span> · la demande, {formatDateTime(t.createdAt)}
+                </>
+              ) : (
+                <>
+                  <strong>Orderic</strong> · la note de départ, {formatDateTime(t.createdAt)}
+                </>
+              )}
             </p>
             <RichText>{description}</RichText>
           </li>
         ) : (
-          <li className="thread-note meta">Demande sans détails, confiée {formatDay(t.createdAt)}.</li>
+          <li className="thread-note meta">
+            {mine ? `Demande sans détails, confiée ${formatDay(t.createdAt)}.` : `Ajoutée par Orderic ${formatDay(t.createdAt)}, sans détails.`}
+          </li>
         )}
         {messages.map((m, i) => (
           <li

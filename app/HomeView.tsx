@@ -84,7 +84,7 @@ export function HomeView({
           </Link>
         </div>
       </div>
-      <p className="lead">Ce que tu confies à Orderic, et où ça en est.</p>
+      <p className="lead">Ce qu'on fait ensemble, et où ça en est.</p>
       {/* `ok` n'arrive qu'après une création réussie : le brouillon peut partir dans tous les cas. */}
       {ok && <FlashCleanup params={["ok"]} drafts={[NEW_TASK_DRAFT]} />}
       {ok && (
