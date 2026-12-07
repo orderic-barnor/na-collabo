@@ -7,7 +7,7 @@ import { NewTaskForm } from "./NewTaskForm";
 import { KeptMark, OfflineBanner } from "../ui/Offline";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Confier une tâche · Nos tâches" };
+export const metadata: Metadata = { title: "Confier une tâche · na collabo" };
 
 export default async function NewTask({ searchParams }: { searchParams: Promise<{ projet?: string }> }) {
   await requireAuth("/nouvelle");

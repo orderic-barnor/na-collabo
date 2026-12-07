@@ -4,9 +4,9 @@
  * Filet de sécurité si la mise en page elle-même plante : la feuille de style peut manquer,
  * donc les couleurs du système sont reprises ici en ligne. Même voix que app/error.tsx.
  */
-const navy = "#0e1c36";
-const muted = "#b8c3d9";
-const yellow = "#ffc928";
+const navy = "#0e1a3a";
+const muted = "#a9b4cf";
+const yellow = "#ffc72c";
 
 export default function GlobalError({ reset }: { error: Error; reset: () => void }) {
   return (

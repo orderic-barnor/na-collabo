@@ -4,15 +4,15 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Nos tâches",
+    name: "na collabo",
     description: "Les tâches confiées à Orderic, et où elles en sont. Marche aussi sans réseau.",
-    short_name: "Nos tâches",
+    short_name: "na collabo",
     lang: "fr",
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#0e1c36",
-    theme_color: "#0e1c36",
+    background_color: "#0e1a3a",
+    theme_color: "#0e1a3a",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
       { src: "/apple-icon.png", sizes: "180x180", type: "image/png" },

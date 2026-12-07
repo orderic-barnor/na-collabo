@@ -2,7 +2,7 @@
  * 1. Les pages déjà ouvertes et les fichiers de l'app restent lisibles sans réseau.
  * 2. Ce qu'Annette envoie sans réseau (file IndexedDB, voir lib/outbox.ts) part dès que le réseau revient.
  */
-const VERSION = "v3";
+const VERSION = "v4";
 const PAGES = `pages-${VERSION}`;
 const STATIC = `static-${VERSION}`;
 const OFFLINE_URL = "/hors-ligne";
@@ -35,7 +35,7 @@ self.addEventListener("activate", (event) => {
 
 const isStatic = (url) =>
   url.pathname.startsWith("/_next/static/") ||
-  ["/icon.svg", "/apple-icon.png", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"].includes(url.pathname);
+  ["/icon.svg", "/icon1.png", "/apple-icon.png", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"].includes(url.pathname);
 
 /** Pages gardées : accueil, nouvelle tâche, tâches. Jamais la connexion ni les routes d'envoi. */
 const isKeptPage = (url) => url.pathname === "/" || url.pathname === "/nouvelle" || url.pathname.startsWith("/tache/");

@@ -1,41 +1,42 @@
-/* Nos tâches — « Le tableau des départs ». Système décrit dans DESIGN.md.
+/* na collabo — identité (BRAND.md) sur la mise en page « tableau des départs ». Système décrit dans DESIGN.md.
    Bleu nuit ≈60 % (le fond, l'en-tête, les nouvelles), blanc ≈30 % (les panneaux où l'on lit et écrit),
-   jaune quai ≈10 % (l'action principale, le titre des nouvelles, le statut qui vient de changer). */
+   jaune ≈10 % : UNIQUEMENT l'action principale, le point du logo et le focus des champs. */
 :root {
   /* Fond bleu nuit */
-  --navy: #0e1c36;
-  --navy-2: #16284a;        /* bandeau des nouvelles, squelettes */
-  --navy-line: #2a3d62;     /* filets sur bleu nuit */
+  --navy: #0e1a3a;
+  --navy-2: #16244d;        /* surfaces sur le fond : nouvelles, squelettes */
+  --navy-line: #2a3760;     /* bordures sur bleu nuit */
   --on-navy: #fff;
-  --on-navy-muted: #b8c3d9; /* 9,6:1 sur bleu nuit, 8:1 sur navy-2 */
+  --on-navy-muted: #a9b4cf; /* 8,9:1 sur bleu nuit, 7,9:1 sur navy-2 */
 
   /* Panneaux blancs */
   --panel: #fff;
-  --ink: #0e1c36;
-  --muted: #5b6b86;         /* 5,4:1 sur blanc */
+  --ink: #0e1a3a;
+  --muted: #5b6785;         /* 5,7:1 sur blanc */
   --rule: #dfe4ee;          /* filet d'en-tête de colonnes */
   --rule-soft: #eef1f6;     /* filet entre deux lignes */
   --paper-mine: #eef2f8;    /* les messages d'Annette, brouillons */
   --field-line: #7d889c;    /* contour des champs : ≥3:1 sur blanc */
   --alert: #b3261e;
 
-  /* Jaune quai : action et changement, jamais du texte sur blanc */
-  --yellow: #ffc928;
-  --yellow-hover: #ffd75c;
+  /* Jaune : action principale, point du logo, focus des champs. Rien d'autre. Texte bleu nuit dessus. */
+  --yellow: #ffc72c;
+  --yellow-hover: #ffd45e;
 
-  /* Statuts : cases du tableau, bleu nuit en lettres blanches ; « En cours » en jaune pâle ; clos en bleu éteint */
+  /* Statuts : cases du tableau, bleu nuit en lettres blanches ; « En cours » en bleu pâle ; clos en bleu éteint */
   --received-bg: var(--navy);  --received-fg: #fff;
   --planned-bg: var(--navy);   --planned-fg: #fff;
-  --doing-bg: #ffe9a8;         --doing-fg: #4a3500;
+  --doing-bg: #dce4f7;         --doing-fg: var(--navy);
   --done-bg: var(--navy-2);    --done-fg: var(--on-navy-muted);
   --canceled-bg: var(--navy-2); --canceled-fg: var(--on-navy-muted);
 
   --font-ui-stack: var(--font-ui), system-ui, -apple-system, sans-serif;
+  --font-title-stack: var(--font-title), var(--font-ui), system-ui, sans-serif;
   --font-board-stack: var(--font-board), "Arial Narrow", system-ui, sans-serif;
   --radius-small: 6px;      /* puces de statut, anneau de focus */
   --radius-control: 10px;
   --radius-panel: 16px;
-  --focus: var(--yellow);
+  --focus: #fff;            /* focus sur bleu nuit ; dans les panneaux : bleu nuit ; champs : jaune (voir plus bas) */
   color-scheme: dark;
   accent-color: var(--ink);
 }
@@ -43,16 +44,16 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--navy); }
 body { margin: 0; background: var(--navy); color: var(--on-navy); font: 16px/1.5 var(--font-ui-stack); caret-color: var(--ink); }
-::selection { background: var(--yellow); color: var(--navy); }
+::selection { background: var(--on-navy-muted); color: var(--navy); }
 main { max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; }
 
-h1 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 6px; text-wrap: balance; font-weight: 700; }
-h2 { font-size: 1.0625rem; line-height: 1.35; margin: 32px 0 8px; font-weight: 700; }
+h1 { font: 700 1.5rem/1.25 var(--font-title-stack); letter-spacing: -0.015em; margin: 0 0 6px; text-wrap: balance; }
+h2 { font: 700 1.0625rem/1.35 var(--font-title-stack); letter-spacing: -0.01em; margin: 32px 0 8px; }
 a { color: inherit; text-underline-offset: 3px; }
 p { margin: 0 0 12px; }
 p, li, dd, .hint, .meta, summary { text-wrap: pretty; }
 
-/* Focus clavier : jaune sur bleu nuit, bleu nuit sur les panneaux blancs */
+/* Focus clavier : blanc sur bleu nuit, bleu nuit sur les panneaux blancs, jaune pour les champs */
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-small); }
 .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .toggle:focus-visible, .btn-quiet:focus-visible { border-radius: var(--radius-control); }
 
@@ -67,7 +68,7 @@ p, li, dd, .hint, .meta, summary { text-wrap: pretty; }
 .panel { --focus: var(--navy); background: var(--panel); color: var(--ink); border-radius: var(--radius-panel); padding: 6px 16px 12px; margin: 16px 0; caret-color: var(--ink); }
 .panel .meta { color: var(--muted); }
 .panel > h2:first-child, .panel > .section-head:first-child { margin-top: 10px; }
-.panel ::selection { background: #ffe9a8; color: var(--ink); }
+.panel ::selection { background: #dce4f7; color: var(--ink); }
 
 /* ---------- Boutons et liens d'action ---------- */
 .btn { display: inline-block; min-height: 44px; background: var(--yellow); color: var(--navy); border: 0; border-radius: var(--radius-control); padding: 10px 18px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color .15s ease-out; }
@@ -103,7 +104,7 @@ p, li, dd, .hint, .meta, summary { text-wrap: pretty; }
 .task-status .badge { display: block; text-align: center; position: relative; }
 /* La pliure du volet, au milieu de chaque case du tableau. */
 .task-status .badge::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid rgba(255, 255, 255, .12); }
-.task-status .badge.doing::after { border-top-color: rgba(74, 53, 0, .12); }
+.task-status .badge.doing::after { border-top-color: rgba(14, 26, 58, .12); }
 .task-follow { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 10px; }
 .task-notes { color: var(--ink); font-weight: 500; }
 /* Lien étiré : le nom du lien reste court (le titre), la zone cliquable couvre toute la ligne. */
@@ -136,14 +137,14 @@ details summary:hover { color: var(--on-navy); }
 .badge.doing { background: var(--doing-bg); color: var(--doing-fg); }
 .badge.done { background: var(--done-bg); color: var(--done-fg); }
 .badge.canceled { background: var(--canceled-bg); color: var(--canceled-fg); }
-.badge.new { background: var(--navy); color: var(--yellow); }
+.badge.new { background: var(--navy); color: #fff; }
 /* Sur bleu nuit, la puce « Nouveau » s'inverse pour rester lisible. */
-.whats-new .badge.new, .top .badge.new { background: var(--yellow); color: var(--navy); }
+.whats-new .badge.new, .top .badge.new { background: #fff; color: var(--navy); }
 .task-follow .badge.new { padding: 4px 6px; margin-right: 6px; font-size: .8125rem; }
 details summary .badge.new { margin-left: 8px; }
 
-/* Le statut qui vient de changer bascule une fois, comme une palette du tableau, et garde un cadre jaune. */
-.badge.flip { outline: 2px solid var(--yellow); outline-offset: 1px; animation: flip .7s cubic-bezier(.16, 1, .3, 1) .25s both; transform-origin: 50% 50%; }
+/* Le statut qui vient de changer bascule une fois, comme une palette du tableau, et garde un cadre. */
+.badge.flip { outline: 2px solid var(--navy); outline-offset: 2px; animation: flip .7s cubic-bezier(.16, 1, .3, 1) .25s both; transform-origin: 50% 50%; }
 @keyframes flip {
   0% { transform: perspective(200px) rotateX(0); }
   45% { transform: perspective(200px) rotateX(-90deg); }
@@ -158,7 +159,7 @@ details summary .badge.new { margin-left: 8px; }
 
 /* ---------- « Ce qui a bougé » : le bandeau d'annonces, sur bleu nuit ---------- */
 .whats-new { margin: 0 0 8px; background: var(--navy-2); border: 1px solid var(--navy-line); border-radius: 12px; padding: 4px 16px; }
-.whats-new h2 { margin: 12px 0 2px; font: 600 .9375rem/1.2 var(--font-board-stack); letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); }
+.whats-new h2 { margin: 12px 0 2px; font: 600 .9375rem/1.2 var(--font-board-stack); letter-spacing: .12em; text-transform: uppercase; color: #fff; }
 .whats-new ul { list-style: none; margin: 0; padding: 0; }
 .whats-new li { position: relative; padding: 10px 0; }
 .whats-new li + li { border-top: 1px solid var(--navy-line); }
@@ -266,8 +267,7 @@ form label.choice { display: flex; align-items: center; gap: 10px; min-height: 4
 }
 
 /* ---------- Hors ligne : bandeau, envois en attente ---------- */
-.offline { margin: 0 0 16px; padding: 10px 14px; background: var(--navy-2); border: 1px solid var(--yellow); border-radius: 12px; color: var(--on-navy); }
-.offline strong { color: var(--yellow); }
+.offline { margin: 0 0 16px; padding: 10px 14px; background: var(--navy-2); border: 1px solid var(--on-navy-muted); border-radius: 12px; color: var(--on-navy); }
 .outbox ul { list-style: none; margin: 0; padding: 0; }
 .outbox-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 12px 0; }
 .outbox-item + .outbox-item { border-top: 1px solid var(--rule-soft); }
@@ -282,3 +282,16 @@ form label.choice { display: flex; align-items: center; gap: 10px; min-height: 4
 .message.pending .badge { font-size: .8125rem; padding: 3px 6px; }
 .pending-text { white-space: pre-wrap; margin: 0 0 4px; }
 .message.pending .meta { margin: 0; }
+
+/* ---------- Identité : en-tête « na collabo. » sur toutes les pages ---------- */
+.brand { max-width: 720px; margin: 0 auto; padding: 16px 16px 0; }
+.brand a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--on-navy); border-radius: var(--radius-control); }
+.brand img { width: 36px; height: 36px; flex: none; }
+.brand-name { font: 700 1.25rem/1 var(--font-title-stack); letter-spacing: -0.02em; }
+.brand-dot { color: var(--yellow); }
+main { padding-top: 12px; }
+
+/* Focus des champs : anneau jaune (BRAND.md) ; le contour passe au bleu nuit pour rester lisible sur blanc. */
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--ink); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--ink); }
+.choice input:focus-visible { outline: none; }
