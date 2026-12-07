@@ -1,207 +1,72 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T22:02:50Z",
-  "title": "Design System: Nos tâches",
+  "generatedAt": "2026-12-07T22:54:19Z",
+  "title": "Design System: na collabo",
   "extensions": {
     "colorMeta": {
-      "yellow": {
-        "role": "primary",
-        "displayName": "Jaune quai",
-        "canonical": "oklch(86.0% 0.168 88)",
-        "tonalRamp": [
-          "#130900",
-          "#322400",
-          "#574200",
-          "#7f6100",
-          "#a98306",
-          "#cfa945",
-          "#edcd81",
-          "#feedc6"
-        ]
-      },
-      "yellow-hover": {
-        "role": "primary",
-        "displayName": "Jaune quai, survol",
-        "canonical": "oklch(89.1% 0.146 91)",
-        "tonalRamp": [
-          "#120a00",
-          "#312500",
-          "#544306",
-          "#7b630f",
-          "#a4861c",
-          "#c8ab57",
-          "#e6cf8d",
-          "#ffeebd"
-        ]
-      },
       "navy": {
         "role": "neutral",
         "displayName": "Bleu nuit",
-        "canonical": "oklch(23.0% 0.054 262)",
+        "canonical": "oklch(22.8% 0.064 266)",
         "tonalRamp": [
-          "#060b16",
-          "#1d2738",
-          "#38455c",
-          "#566684",
-          "#798aa7",
-          "#a0afc8",
-          "#c5d2e7",
-          "#e6effe"
+          "#080b12",
+          "#1f2531",
+          "#384257",
+          "#53617f",
+          "#7082a9",
+          "#96a5c5",
+          "#bec9e2",
+          "#e7efff"
         ]
       },
       "navy-raised": {
         "role": "neutral",
         "displayName": "Bleu nuit relevé",
-        "canonical": "oklch(28.1% 0.067 262)",
+        "canonical": "oklch(27.3% 0.078 267)",
         "tonalRamp": [
-          "#040b19",
-          "#1b263c",
-          "#354562",
-          "#52668b",
-          "#758aae",
-          "#9dafce",
-          "#c3d2ec",
-          "#e6efff"
+          "#080b13",
+          "#1e2534",
+          "#37415b",
+          "#516085",
+          "#6e81b1",
+          "#94a5cc",
+          "#bcc9e7",
+          "#e7eeff"
         ]
       },
       "navy-line": {
         "role": "neutral",
         "displayName": "Filet de nuit",
-        "canonical": "oklch(36.3% 0.069 263)",
+        "canonical": "oklch(34.7% 0.074 269)",
         "tonalRamp": [
-          "#050b19",
-          "#1b263c",
-          "#354563",
-          "#52668c",
-          "#7589af",
-          "#9dafcf",
-          "#c3d2ed",
-          "#e7effe"
-        ]
-      },
-      "on-navy-muted": {
-        "role": "neutral",
-        "displayName": "Texte discret sur nuit",
-        "canonical": "oklch(81.6% 0.033 264)",
-        "tonalRamp": [
-          "#080b12",
-          "#212631",
-          "#3e4554",
-          "#5d6679",
-          "#80899c",
-          "#a6aebe",
-          "#cad1df",
-          "#e9effa"
-        ]
-      },
-      "muted": {
-        "role": "neutral",
-        "displayName": "Gris ardoise",
-        "canonical": "oklch(52.5% 0.047 261)",
-        "tonalRamp": [
-          "#060b15",
-          "#1e2735",
-          "#3a4559",
-          "#586780",
-          "#7b8aa3",
-          "#a2afc5",
-          "#c7d2e4",
-          "#e6efff"
-        ]
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Filet",
-        "canonical": "oklch(91.8% 0.015 264)",
-        "tonalRamp": [
-          "#0a0b0e",
-          "#24262b",
-          "#42454b",
-          "#62666e",
-          "#858991",
-          "#aaaeb5",
-          "#ced1d7",
-          "#eceef3"
-        ]
-      },
-      "paper-mine": {
-        "role": "neutral",
-        "displayName": "Papier d'Annette",
-        "canonical": "oklch(96.0% 0.009 258)",
-        "tonalRamp": [
-          "#0a0b0d",
-          "#252729",
-          "#434549",
-          "#63666b",
-          "#86898e",
-          "#abaeb2",
-          "#cfd1d5",
-          "#edeff1"
-        ]
-      },
-      "field-line": {
-        "role": "neutral",
-        "displayName": "Contour de champ",
-        "canonical": "oklch(62.5% 0.033 262)",
-        "tonalRamp": [
-          "#080b12",
-          "#212731",
-          "#3e4553",
-          "#5d6678",
-          "#808a9c",
-          "#a6aebe",
-          "#cad1de",
-          "#e9effa"
-        ]
-      },
-      "doing-bg": {
-        "role": "status",
-        "displayName": "Case « En cours »",
-        "canonical": "oklch(93.7% 0.086 92)",
-        "tonalRamp": [
-          "#120a00",
-          "#302500",
-          "#524313",
-          "#776429",
-          "#9a8851",
-          "#bdad80",
-          "#ddd1ab",
-          "#f9eecf"
-        ]
-      },
-      "doing-fg": {
-        "role": "status",
-        "displayName": "Lettres « En cours »",
-        "canonical": "oklch(34.4% 0.071 84)",
-        "tonalRamp": [
-          "#120900",
-          "#312409",
-          "#53421f",
-          "#786337",
-          "#9b865c",
-          "#beac88",
-          "#decfb2",
-          "#faedd5"
-        ]
-      },
-      "alert": {
-        "role": "error",
-        "displayName": "Rouge de saisie",
-        "canonical": "oklch(50.1% 0.178 29)",
-        "tonalRamp": [
-          "#220000",
-          "#510000",
-          "#801510",
-          "#b33026",
-          "#d95c4e",
-          "#f78b7d",
-          "#fcc0b7",
-          "#ffe9e5"
+          "#080b13",
+          "#1f2533",
+          "#38415a",
+          "#536084",
+          "#7081af",
+          "#96a4ca",
+          "#bec9e6",
+          "#e8eeff"
         ]
       },
       "on-navy": {
         "role": "neutral",
         "displayName": "Texte sur nuit"
+      },
+      "on-navy-muted": {
+        "role": "neutral",
+        "displayName": "Texte discret sur nuit",
+        "canonical": "oklch(77.0% 0.041 268)",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3c424f",
+          "#596174",
+          "#78829b",
+          "#9ca5ba",
+          "#c2c9d9",
+          "#eaeef9"
+        ]
       },
       "panel": {
         "role": "neutral",
@@ -211,13 +76,133 @@
         "role": "neutral",
         "displayName": "Encre bleu nuit (= bleu nuit, dans les panneaux)"
       },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Gris ardoise",
+        "canonical": "oklch(51.5% 0.050 268)",
+        "tonalRamp": [
+          "#090b11",
+          "#21252f",
+          "#3b4252",
+          "#576179",
+          "#7582a1",
+          "#9aa5be",
+          "#c1c9dc",
+          "#e9eefb"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Filet",
+        "canonical": "oklch(91.8% 0.015 264)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#404247",
+          "#5e6168",
+          "#7e828b",
+          "#a1a5ac",
+          "#c6c9cf",
+          "#edeef2"
+        ]
+      },
       "rule-soft": {
         "role": "neutral",
         "displayName": "Filet doux"
       },
+      "paper-mine": {
+        "role": "neutral",
+        "displayName": "Papier d'Annette",
+        "canonical": "oklch(96.0% 0.009 258)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#404245",
+          "#5f6165",
+          "#7f8388",
+          "#a2a5aa",
+          "#c7c9cc",
+          "#edeef1"
+        ]
+      },
       "message-line": {
         "role": "neutral",
         "displayName": "Contour des messages d'Orderic"
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Contour de champ",
+        "canonical": "oklch(62.5% 0.033 262)",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252b",
+          "#3c424d",
+          "#596271",
+          "#788396",
+          "#9da5b6",
+          "#c3c9d6",
+          "#eaeff7"
+        ]
+      },
+      "yellow": {
+        "role": "primary",
+        "displayName": "Jaune du point",
+        "canonical": "oklch(85.7% 0.165 87)",
+        "tonalRamp": [
+          "#110a00",
+          "#302300",
+          "#533f06",
+          "#7a5c03",
+          "#a27c09",
+          "#c79f3b",
+          "#e3c683",
+          "#ffedc5"
+        ]
+      },
+      "yellow-hover": {
+        "role": "primary",
+        "displayName": "Jaune du point, survol",
+        "canonical": "oklch(88.5% 0.143 89)",
+        "tonalRamp": [
+          "#100a00",
+          "#2f2301",
+          "#523f01",
+          "#785d06",
+          "#9f7e0e",
+          "#c1a14c",
+          "#dec78b",
+          "#fceec8"
+        ]
+      },
+      "doing-bg": {
+        "role": "status",
+        "displayName": "Case « En cours », bleu pâle",
+        "canonical": "oklch(91.9% 0.027 268)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252a",
+          "#3e424b",
+          "#5c616e",
+          "#7b8293",
+          "#9fa5b3",
+          "#c5c9d4",
+          "#ebeef5"
+        ]
+      },
+      "alert": {
+        "role": "error",
+        "displayName": "Rouge de saisie",
+        "canonical": "oklch(50.1% 0.178 29)",
+        "tonalRamp": [
+          "#190403",
+          "#3e1713",
+          "#6c2a23",
+          "#9d3e34",
+          "#d05548",
+          "#e98578",
+          "#fdb4a9",
+          "#ffe9e5"
+        ]
       },
       "notice-bg": {
         "role": "neutral",
@@ -237,25 +222,29 @@
       }
     },
     "typographyMeta": {
+      "brand": {
+        "displayName": "Nom de l'app",
+        "purpose": "« na collabo. » dans l'en-tête de chaque page, Space Grotesk 700, point final jaune."
+      },
       "headline": {
         "displayName": "Titre de page",
-        "purpose": "Titre de page et titre d'une tâche."
+        "purpose": "Titre de page et titre d'une tâche, Space Grotesk 700."
       },
       "title": {
         "displayName": "Titre de section",
-        "purpose": "Nom de projet, « Échanges ». Casse normale."
+        "purpose": "Nom de projet, « Échanges ». Space Grotesk 700, casse normale."
       },
       "body": {
         "displayName": "Texte",
-        "purpose": "Texte courant, description, messages."
+        "purpose": "Texte courant, description, messages. Inter."
       },
       "label": {
         "displayName": "Libellé",
-        "purpose": "Libellés, boutons, titre d'une ligne du tableau."
+        "purpose": "Libellés, titre d'une ligne du tableau (Inter 600) ; boutons en 700."
       },
       "meta": {
         "displayName": "Méta",
-        "purpose": "Ligne de suivi, heures, référence NOR."
+        "purpose": "Ligne de suivi, heures, référence NOR. Inter."
       },
       "board-status": {
         "displayName": "Case de statut",
@@ -263,7 +252,7 @@
       },
       "board-heading": {
         "displayName": "Titre du bandeau",
-        "purpose": "« Ce qui a bougé », jaune sur nuit, capitales."
+        "purpose": "« Ce qui a bougé », blanc sur nuit, capitales."
       },
       "board-columns": {
         "displayName": "En-têtes de colonnes",
@@ -279,7 +268,7 @@
       {
         "name": "flip",
         "value": "700ms cubic-bezier(.16, 1, .3, 1) 250ms, perspective(200px) rotateX(0 → -90deg → 0)",
-        "purpose": "Bascule unique de la case dont le statut a changé depuis la dernière visite. Coupée sous prefers-reduced-motion."
+        "purpose": "Bascule unique de la case dont le statut a changé depuis la dernière visite (cadre bleu nuit de 2 px, décalé de 2 px). Coupée sous prefers-reduced-motion."
       },
       {
         "name": "ease-state",
@@ -305,19 +294,28 @@
       }
     ],
     "focus": {
-      "onNavy": "outline: 3px solid #ffc928; outline-offset: 2px",
-      "inPanel": "outline: 3px solid #0e1c36; outline-offset: 2px",
+      "onNavy": "outline: 3px solid #ffffff; outline-offset: 2px",
+      "inPanel": "outline: 3px solid #0e1a3a; outline-offset: 2px",
+      "field": "outline: 3px solid #ffc72c; outline-offset: 1px; border-color: #0e1a3a",
       "stretchedRow": "outline: 3px solid var(--focus); outline-offset: 0; border-radius: 6px"
     }
   },
   "components": [
     {
+      "name": "En-tête de marque",
+      "kind": "nav",
+      "refersTo": "brand-header",
+      "description": "Sur toutes les pages : l'icône aux deux bulles (36 px) et « na collabo. » en Space Grotesk, point final jaune ; ramène à l'accueil.",
+      "html": "<div class=\"ds-floor\"><a class=\"ds-brand\" href=\"#\" aria-label=\"na collabo, retour à nos tâches\"><svg width=\"36\" height=\"36\" viewBox=\"0 0 96 96\" aria-hidden=\"true\"><rect width=\"96\" height=\"96\" rx=\"22\" fill=\"#0E1A3A\"/><rect x=\"16\" y=\"20\" width=\"42\" height=\"30\" rx=\"12\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"6\"/><path d=\"M24 50 L22 60 L34 50\" fill=\"#FFFFFF\"/><rect x=\"38\" y=\"42\" width=\"42\" height=\"30\" rx=\"12\" fill=\"#FFC72C\"/><path d=\"M70 72 L74 82 L60 72\" fill=\"#FFC72C\"/></svg><span class=\"ds-name\">na collabo<span class=\"ds-dot\">.</span></span></a></div>",
+      "css": ":host{--navy:#0e1a3a;--navy-2:#16244d;--navy-line:#2a3760;--on-navy-muted:#a9b4cf;--panel:#fff;--ink:#0e1a3a;--muted:#5b6785;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc72c;--yellow-hover:#ffd45e;--doing-bg:#dce4f7;--font-ui-stack:'Inter',system-ui,sans-serif;--font-title-stack:'Space Grotesk','Inter',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-floor{background:var(--navy);padding:16px}.ds-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:#fff;border-radius:10px}.ds-brand svg{flex:none}.ds-name{font:700 1.25rem/1 var(--font-title-stack);letter-spacing:-.02em}.ds-dot{color:var(--yellow)}.ds-brand:focus-visible{outline:3px solid #fff;outline-offset:2px}"
+    },
+    {
       "name": "Bouton principal",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "L'action de l'écran, une seule fois : jaune quai, texte bleu nuit.",
+      "description": "L'action de l'écran, une seule fois : fond jaune, texte bleu nuit.",
       "html": "<div class=\"ds-floor\"><a class=\"ds-btn\" href=\"#\">+ Confier une tâche</a></div>",
-      "css": ":host{--navy:#0e1c36;--navy-2:#16284a;--navy-line:#2a3d62;--on-navy-muted:#b8c3d9;--panel:#fff;--ink:#0e1c36;--muted:#5b6b86;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc928;--yellow-hover:#ffd75c;--doing-bg:#ffe9a8;--doing-fg:#4a3500;--font-ui-stack:'Schibsted Grotesk',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-floor{background:var(--navy);padding:16px}.ds-btn{display:inline-block;min-height:44px;background:var(--yellow);color:var(--navy);border:0;border-radius:10px;padding:10px 18px;font:700 16px/1.5 var(--font-ui-stack);text-decoration:none;cursor:pointer;transition:background-color .15s ease-out}.ds-btn:hover{background:var(--yellow-hover)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}"
+      "css": ":host{--navy:#0e1a3a;--navy-2:#16244d;--navy-line:#2a3760;--on-navy-muted:#a9b4cf;--panel:#fff;--ink:#0e1a3a;--muted:#5b6785;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc72c;--yellow-hover:#ffd45e;--doing-bg:#dce4f7;--font-ui-stack:'Inter',system-ui,sans-serif;--font-title-stack:'Space Grotesk','Inter',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-floor{background:var(--navy);padding:16px}.ds-btn{display:inline-block;min-height:44px;background:var(--yellow);color:var(--navy);border:0;border-radius:10px;padding:10px 18px;font:700 16px/1.5 var(--font-ui-stack);text-decoration:none;cursor:pointer;transition:background-color .15s ease-out}.ds-btn:hover{background:var(--yellow-hover)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}"
     },
     {
       "name": "Bouton discret",
@@ -325,15 +323,15 @@
       "refersTo": "button-quiet",
       "description": "Action à confirmer qui ne doit pas attirer l'œil (« Me déconnecter »).",
       "html": "<button class=\"ds-quiet\" type=\"button\">Me déconnecter</button>",
-      "css": ":host{--navy:#0e1c36;--navy-2:#16284a;--navy-line:#2a3d62;--on-navy-muted:#b8c3d9;--panel:#fff;--ink:#0e1c36;--muted:#5b6b86;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc928;--yellow-hover:#ffd75c;--doing-bg:#ffe9a8;--doing-fg:#4a3500;--font-ui-stack:'Schibsted Grotesk',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-quiet{min-height:44px;padding:10px 16px;font:600 16px/1.5 var(--font-ui-stack);color:var(--ink);background:var(--panel);border:1px solid var(--field-line);border-radius:10px;cursor:pointer}.ds-quiet:hover{border-color:var(--ink)}.ds-quiet:focus-visible{outline:3px solid var(--navy);outline-offset:2px}"
+      "css": ":host{--navy:#0e1a3a;--navy-2:#16244d;--navy-line:#2a3760;--on-navy-muted:#a9b4cf;--panel:#fff;--ink:#0e1a3a;--muted:#5b6785;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc72c;--yellow-hover:#ffd45e;--doing-bg:#dce4f7;--font-ui-stack:'Inter',system-ui,sans-serif;--font-title-stack:'Space Grotesk','Inter',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-quiet{min-height:44px;padding:10px 16px;font:600 16px/1.5 var(--font-ui-stack);color:var(--ink);background:var(--panel);border:1px solid var(--field-line);border-radius:10px;cursor:pointer}.ds-quiet:hover{border-color:var(--ink)}.ds-quiet:focus-visible{outline:3px solid var(--navy);outline-offset:2px}"
     },
     {
       "name": "Champ",
       "kind": "input",
       "refersTo": "input-field",
-      "description": "Champ pleine largeur dans un panneau blanc, libellé au-dessus.",
+      "description": "Champ pleine largeur dans un panneau blanc, libellé au-dessus ; focus jaune, contour bleu nuit.",
       "html": "<div class=\"ds-panel\"><label class=\"ds-label\" for=\"ds-t\">Ce qu'il faut faire</label><input id=\"ds-t\" class=\"ds-input\" placeholder=\"Une affiche pour le 20\"></div>",
-      "css": ":host{--navy:#0e1c36;--navy-2:#16284a;--navy-line:#2a3d62;--on-navy-muted:#b8c3d9;--panel:#fff;--ink:#0e1c36;--muted:#5b6b86;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc928;--yellow-hover:#ffd75c;--doing-bg:#ffe9a8;--doing-fg:#4a3500;--font-ui-stack:'Schibsted Grotesk',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-panel{background:var(--panel);color:var(--ink);border-radius:16px;padding:8px 16px 16px;font:16px/1.5 var(--font-ui-stack)}.ds-label{display:block;font-weight:600;margin:8px 0 4px}.ds-input{width:100%;box-sizing:border-box;min-height:44px;font:inherit;color:var(--ink);padding:10px 12px;border:1px solid var(--field-line);border-radius:10px;background:var(--panel);transition:border-color .15s ease-out}.ds-input:hover{border-color:var(--ink)}.ds-input:focus-visible{outline:3px solid var(--navy);outline-offset:2px}.ds-input::placeholder{color:var(--muted)}"
+      "css": ":host{--navy:#0e1a3a;--navy-2:#16244d;--navy-line:#2a3760;--on-navy-muted:#a9b4cf;--panel:#fff;--ink:#0e1a3a;--muted:#5b6785;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc72c;--yellow-hover:#ffd45e;--doing-bg:#dce4f7;--font-ui-stack:'Inter',system-ui,sans-serif;--font-title-stack:'Space Grotesk','Inter',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-panel{background:var(--panel);color:var(--ink);border-radius:16px;padding:8px 16px 16px;font:16px/1.5 var(--font-ui-stack)}.ds-label{display:block;font-weight:600;margin:8px 0 4px}.ds-input{width:100%;box-sizing:border-box;min-height:44px;font:inherit;color:var(--ink);padding:10px 12px;border:1px solid var(--field-line);border-radius:10px;background:var(--panel);transition:border-color .15s ease-out}.ds-input:hover{border-color:var(--ink)}.ds-input:focus-visible{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--ink)}.ds-input::placeholder{color:var(--muted)}"
     },
     {
       "name": "Cases de statut",
@@ -341,7 +339,7 @@
       "refersTo": "status-doing",
       "description": "Les cinq états, cases pleines en condensée capitale avec la pliure du volet.",
       "html": "<div class=\"ds-row\"><span class=\"ds-badge ds-received\">Reçue</span><span class=\"ds-badge ds-planned\">Prévue</span><span class=\"ds-badge ds-doing\">En cours</span><span class=\"ds-badge ds-done\">Terminée</span><span class=\"ds-badge ds-canceled\">Annulée</span></div>",
-      "css": ":host{--navy:#0e1c36;--navy-2:#16284a;--navy-line:#2a3d62;--on-navy-muted:#b8c3d9;--panel:#fff;--ink:#0e1c36;--muted:#5b6b86;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc928;--yellow-hover:#ffd75c;--doing-bg:#ffe9a8;--doing-fg:#4a3500;--font-ui-stack:'Schibsted Grotesk',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-row{display:flex;flex-wrap:wrap;gap:8px;background:var(--panel);padding:16px;border-radius:16px}.ds-badge{display:inline-block;position:relative;font:600 .875rem/1 var(--font-board-stack);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:6px;white-space:nowrap;text-align:center}.ds-badge::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(255,255,255,.12)}.ds-received,.ds-planned{background:var(--navy);color:#fff}.ds-doing{background:var(--doing-bg);color:var(--doing-fg)}.ds-doing::after{border-top-color:rgba(74,53,0,.12)}.ds-done,.ds-canceled{background:var(--navy-2);color:var(--on-navy-muted)}"
+      "css": ":host{--navy:#0e1a3a;--navy-2:#16244d;--navy-line:#2a3760;--on-navy-muted:#a9b4cf;--panel:#fff;--ink:#0e1a3a;--muted:#5b6785;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc72c;--yellow-hover:#ffd45e;--doing-bg:#dce4f7;--font-ui-stack:'Inter',system-ui,sans-serif;--font-title-stack:'Space Grotesk','Inter',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-row{display:flex;flex-wrap:wrap;gap:8px;background:var(--panel);padding:16px;border-radius:16px}.ds-badge{display:inline-block;position:relative;font:600 .875rem/1 var(--font-board-stack);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:6px;white-space:nowrap;text-align:center}.ds-badge::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(255,255,255,.12)}.ds-received,.ds-planned{background:var(--navy);color:#fff}.ds-doing{background:var(--doing-bg);color:var(--navy)}.ds-doing::after{border-top-color:rgba(14,26,58,.12)}.ds-done,.ds-canceled{background:var(--navy-2);color:var(--on-navy-muted)}"
     },
     {
       "name": "Ligne du tableau",
@@ -349,15 +347,15 @@
       "refersTo": "panel",
       "description": "Un panneau de projet : en-têtes de colonnes, une ligne par tâche, lien étiré sur toute la ligne.",
       "html": "<section class=\"ds-panel\"><h2 class=\"ds-h2\">LBA — Affiches &amp; vidéos</h2><div class=\"ds-cols\"><span>Tâche</span><span>Pour le</span><span>Statut</span></div><article class=\"ds-task\"><a class=\"ds-title\" href=\"#\">Affiche pour l'événement du 20</a><span class=\"ds-due\">20 déc.</span><span><span class=\"ds-badge ds-doing ds-flip\">En cours</span></span><span class=\"ds-follow\">Nouveau : réponse · aujourd'hui à 21 h 59</span></article><article class=\"ds-task\"><a class=\"ds-title\" href=\"#\">Vidéo teaser Instagram</a><span class=\"ds-due ds-late\">1er déc.</span><span><span class=\"ds-badge ds-planned\">Prévue</span></span><span class=\"ds-follow\"><b>C'est passé</b> · Orderic t'a répondu · 4 décembre</span></article></section>",
-      "css": ":host{--navy:#0e1c36;--navy-2:#16284a;--navy-line:#2a3d62;--on-navy-muted:#b8c3d9;--panel:#fff;--ink:#0e1c36;--muted:#5b6b86;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc928;--yellow-hover:#ffd75c;--doing-bg:#ffe9a8;--doing-fg:#4a3500;--font-ui-stack:'Schibsted Grotesk',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-badge{display:inline-block;position:relative;font:600 .875rem/1 var(--font-board-stack);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:6px;white-space:nowrap;text-align:center}.ds-badge::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(255,255,255,.12)}.ds-received,.ds-planned{background:var(--navy);color:#fff}.ds-doing{background:var(--doing-bg);color:var(--doing-fg)}.ds-doing::after{border-top-color:rgba(74,53,0,.12)}.ds-done,.ds-canceled{background:var(--navy-2);color:var(--on-navy-muted)}.ds-panel{background:var(--panel);color:var(--ink);border-radius:16px;padding:8px 24px 14px;font:16px/1.5 var(--font-ui-stack)}.ds-h2{font-size:1.0625rem;line-height:1.35;margin:10px 0 2px;font-weight:700}.ds-cols,.ds-task{display:grid;grid-template-columns:minmax(0,1fr) 84px 108px;column-gap:16px;align-items:center}.ds-cols{font:600 .75rem/1 var(--font-board-stack);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 0 8px;border-bottom:1px solid var(--rule)}.ds-task{position:relative;row-gap:2px;padding:12px 0}.ds-task+.ds-task{border-top:1px solid var(--rule-soft)}.ds-title{font-weight:600;color:inherit;text-decoration:none}.ds-title::after{content:'';position:absolute;inset:0}.ds-task:hover .ds-title{text-decoration:underline}.ds-title:focus-visible{outline:none}.ds-task:has(.ds-title:focus-visible){outline:3px solid var(--navy);border-radius:6px}.ds-due{font:500 1rem/1.2 var(--font-board-stack);letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums}.ds-late{color:var(--ink);font-weight:600}.ds-task .ds-badge{display:block}.ds-follow{grid-column:1/-1;color:var(--muted);font-size:.9375rem}.ds-follow b{color:var(--ink);font-weight:500}.ds-flip{outline:2px solid var(--yellow);outline-offset:1px;animation:ds-flip .7s cubic-bezier(.16,1,.3,1) .25s both}@keyframes ds-flip{45%{transform:perspective(200px) rotateX(-90deg)}}@media (prefers-reduced-motion:reduce){.ds-flip{animation:none}}"
+      "css": ":host{--navy:#0e1a3a;--navy-2:#16244d;--navy-line:#2a3760;--on-navy-muted:#a9b4cf;--panel:#fff;--ink:#0e1a3a;--muted:#5b6785;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc72c;--yellow-hover:#ffd45e;--doing-bg:#dce4f7;--font-ui-stack:'Inter',system-ui,sans-serif;--font-title-stack:'Space Grotesk','Inter',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-badge{display:inline-block;position:relative;font:600 .875rem/1 var(--font-board-stack);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:6px;white-space:nowrap;text-align:center}.ds-badge::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(255,255,255,.12)}.ds-received,.ds-planned{background:var(--navy);color:#fff}.ds-doing{background:var(--doing-bg);color:var(--navy)}.ds-doing::after{border-top-color:rgba(14,26,58,.12)}.ds-done,.ds-canceled{background:var(--navy-2);color:var(--on-navy-muted)}.ds-panel{background:var(--panel);color:var(--ink);border-radius:16px;padding:8px 24px 14px;font:16px/1.5 var(--font-ui-stack)}.ds-h2{font:700 1.0625rem/1.35 var(--font-title-stack);letter-spacing:-.01em;margin:10px 0 2px}.ds-cols,.ds-task{display:grid;grid-template-columns:minmax(0,1fr) 84px 108px;column-gap:16px;align-items:center}.ds-cols{font:600 .75rem/1 var(--font-board-stack);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 0 8px;border-bottom:1px solid var(--rule)}.ds-task{position:relative;row-gap:2px;padding:12px 0}.ds-task+.ds-task{border-top:1px solid var(--rule-soft)}.ds-title{font-weight:600;color:inherit;text-decoration:none}.ds-title::after{content:'';position:absolute;inset:0}.ds-task:hover .ds-title{text-decoration:underline}.ds-title:focus-visible{outline:none}.ds-task:has(.ds-title:focus-visible){outline:3px solid var(--navy);border-radius:6px}.ds-due{font:500 1rem/1.2 var(--font-board-stack);letter-spacing:.02em;color:var(--muted);font-variant-numeric:tabular-nums}.ds-late{color:var(--ink);font-weight:600}.ds-task .ds-badge{display:block}.ds-follow{grid-column:1/-1;color:var(--muted);font-size:.9375rem}.ds-follow b{color:var(--ink);font-weight:500}.ds-flip{outline:2px solid var(--navy);outline-offset:2px;animation:ds-flip .7s cubic-bezier(.16,1,.3,1) .25s both}@keyframes ds-flip{45%{transform:perspective(200px) rotateX(-90deg)}}@media (prefers-reduced-motion:reduce){.ds-flip{animation:none}}"
     },
     {
       "name": "Ce qui a bougé",
       "kind": "custom",
       "refersTo": "whats-new",
-      "description": "Le bandeau d'annonces sur bleu nuit relevé, titre jaune en condensée capitale.",
+      "description": "Le bandeau d'annonces sur bleu nuit relevé, titre blanc en condensée capitale.",
       "html": "<div class=\"ds-floor\"><section class=\"ds-news\"><h2>Ce qui a bougé</h2><ul><li><a href=\"#\"><strong>Orderic t'a répondu</strong> sur « Affiche pour l'événement du 20 »</a><span class=\"ds-time\">aujourd'hui à 21 h 59</span></li></ul><p class=\"ds-foot\"><button type=\"button\">Tout marquer comme vu</button></p></section></div>",
-      "css": ":host{--navy:#0e1c36;--navy-2:#16284a;--navy-line:#2a3d62;--on-navy-muted:#b8c3d9;--panel:#fff;--ink:#0e1c36;--muted:#5b6b86;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc928;--yellow-hover:#ffd75c;--doing-bg:#ffe9a8;--doing-fg:#4a3500;--font-ui-stack:'Schibsted Grotesk',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-floor{background:var(--navy);padding:16px;color:#fff;font:16px/1.5 var(--font-ui-stack)}.ds-news{background:var(--navy-2);border:1px solid var(--navy-line);border-radius:12px;padding:4px 16px}.ds-news h2{margin:12px 0 2px;font:600 .9375rem/1.2 var(--font-board-stack);letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}.ds-news ul{list-style:none;margin:0;padding:0}.ds-news li{padding:10px 0}.ds-news a{color:inherit;text-decoration:none;display:block}.ds-news a:hover{text-decoration:underline}.ds-news a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}.ds-time{display:block;color:var(--on-navy-muted);font-size:.9375rem}.ds-foot{margin:0;border-top:1px solid var(--navy-line)}.ds-foot button{min-height:44px;background:none;border:0;padding:10px 0;font:inherit;color:var(--on-navy-muted);text-decoration:underline;cursor:pointer}.ds-foot button:hover{color:#fff}"
+      "css": ":host{--navy:#0e1a3a;--navy-2:#16244d;--navy-line:#2a3760;--on-navy-muted:#a9b4cf;--panel:#fff;--ink:#0e1a3a;--muted:#5b6785;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc72c;--yellow-hover:#ffd45e;--doing-bg:#dce4f7;--font-ui-stack:'Inter',system-ui,sans-serif;--font-title-stack:'Space Grotesk','Inter',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-floor{background:var(--navy);padding:16px;color:#fff;font:16px/1.5 var(--font-ui-stack)}.ds-news{background:var(--navy-2);border:1px solid var(--navy-line);border-radius:12px;padding:4px 16px}.ds-news h2{margin:12px 0 2px;font:600 .9375rem/1.2 var(--font-board-stack);letter-spacing:.12em;text-transform:uppercase;color:#fff}.ds-news ul{list-style:none;margin:0;padding:0}.ds-news li{padding:10px 0}.ds-news a{color:inherit;text-decoration:none;display:block}.ds-news a:hover{text-decoration:underline}.ds-news a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}.ds-time{display:block;color:var(--on-navy-muted);font-size:.9375rem}.ds-foot{margin:0;border-top:1px solid var(--navy-line)}.ds-foot button{min-height:44px;background:none;border:0;padding:10px 0;font:inherit;color:var(--on-navy-muted);text-decoration:underline;cursor:pointer}.ds-foot button:hover{color:#fff}"
     },
     {
       "name": "Fil d'échanges",
@@ -365,7 +363,7 @@
       "refersTo": "message-from-me",
       "description": "Deux voix : Orderic à gauche sur blanc cerné, Annette à droite sur papier bleuté.",
       "html": "<ol class=\"ds-thread\"><li class=\"ds-msg\"><p class=\"ds-head\"><strong>Orderic</strong> → toi · aujourd'hui à 21 h 59</p>Je t'envoie une première version ce soir.</li><li class=\"ds-msg ds-me\"><p class=\"ds-head\"><strong>Toi</strong> → Orderic · aujourd'hui à 22 h 10</p>Parfait, merci !</li></ol>",
-      "css": ":host{--navy:#0e1c36;--navy-2:#16284a;--navy-line:#2a3d62;--on-navy-muted:#b8c3d9;--panel:#fff;--ink:#0e1c36;--muted:#5b6b86;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc928;--yellow-hover:#ffd75c;--doing-bg:#ffe9a8;--doing-fg:#4a3500;--font-ui-stack:'Schibsted Grotesk',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-thread{list-style:none;margin:0;padding:12px 16px;background:var(--panel);color:var(--ink);border-radius:16px;font:16px/1.5 var(--font-ui-stack)}.ds-msg{max-width:88%;background:var(--panel);border:1px solid #c9d1df;border-radius:12px;padding:10px 14px;margin:10px 0}.ds-me{margin-left:auto;background:var(--paper-mine);border-color:var(--rule)}.ds-head{margin:0 0 4px;color:var(--muted);font-size:.9375rem}.ds-head strong{color:var(--ink)}"
+      "css": ":host{--navy:#0e1a3a;--navy-2:#16244d;--navy-line:#2a3760;--on-navy-muted:#a9b4cf;--panel:#fff;--ink:#0e1a3a;--muted:#5b6785;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc72c;--yellow-hover:#ffd45e;--doing-bg:#dce4f7;--font-ui-stack:'Inter',system-ui,sans-serif;--font-title-stack:'Space Grotesk','Inter',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-thread{list-style:none;margin:0;padding:12px 16px;background:var(--panel);color:var(--ink);border-radius:16px;font:16px/1.5 var(--font-ui-stack)}.ds-msg{max-width:88%;background:var(--panel);border:1px solid #c9d1df;border-radius:12px;padding:10px 14px;margin:10px 0}.ds-me{margin-left:auto;background:var(--paper-mine);border-color:var(--rule)}.ds-head{margin:0 0 4px;color:var(--muted);font-size:.9375rem}.ds-head strong{color:var(--ink)}"
     },
     {
       "name": "Barre du pouce",
@@ -373,33 +371,39 @@
       "refersTo": "thumb-bar",
       "description": "Sous 600 px, l'action principale fixée en bas, bleu nuit, bouton pleine largeur de 48 px.",
       "html": "<div class=\"ds-bar\"><a class=\"ds-btn\" href=\"#\">+ Confier une tâche</a></div>",
-      "css": ":host{--navy:#0e1c36;--navy-2:#16284a;--navy-line:#2a3d62;--on-navy-muted:#b8c3d9;--panel:#fff;--ink:#0e1c36;--muted:#5b6b86;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc928;--yellow-hover:#ffd75c;--doing-bg:#ffe9a8;--doing-fg:#4a3500;--font-ui-stack:'Schibsted Grotesk',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-bar{background:var(--navy);border-top:1px solid var(--navy-line);padding:12px 16px}.ds-btn{display:block;text-align:center;min-height:48px;padding:12px 16px;background:var(--yellow);color:var(--navy);border-radius:10px;font:700 16px/1.5 var(--font-ui-stack);text-decoration:none}.ds-btn:hover{background:var(--yellow-hover)}.ds-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}"
+      "css": ":host{--navy:#0e1a3a;--navy-2:#16244d;--navy-line:#2a3760;--on-navy-muted:#a9b4cf;--panel:#fff;--ink:#0e1a3a;--muted:#5b6785;--rule:#dfe4ee;--rule-soft:#eef1f6;--paper-mine:#eef2f8;--field-line:#7d889c;--yellow:#ffc72c;--yellow-hover:#ffd45e;--doing-bg:#dce4f7;--font-ui-stack:'Inter',system-ui,sans-serif;--font-title-stack:'Space Grotesk','Inter',system-ui,sans-serif;--font-board-stack:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;}.ds-bar{background:var(--navy);border-top:1px solid var(--navy-line);padding:12px 16px}.ds-btn{display:block;text-align:center;min-height:48px;padding:12px 16px;background:var(--yellow);color:var(--navy);border-radius:10px;font:700 16px/1.5 var(--font-ui-stack);text-decoration:none}.ds-btn:hover{background:var(--yellow-hover)}.ds-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}"
     }
   ],
   "narrative": {
     "northStar": "Le tableau des départs",
-    "overview": "Chaque demande se lit comme un départ en gare : son titre, l'heure prévue, son état, d'un coup d'œil et à sa place dans une colonne alignée. Le sol est bleu nuit, comme le fond d'un panneau d'affichage. Tout ce qui se lit ou s'écrit vient s'y poser sur des panneaux blancs, et le jaune quai signale ce qu'Annette peut faire et ce qui vient de changer.\n\nL'app est en mode Operate : la clarté prime sur l'expression. La personnalité tient dans trois choses : le contraste nuit et blanc, la condensée en capitales espacées des cases de statut et des en-têtes de colonnes, et un seul mouvement, la case de statut qui bascule comme une palette quand elle a changé depuis la dernière visite. La densité reste faible : une colonne de 720 px au plus, un panneau par projet, trois colonnes (Tâche · Pour le · Statut), une ligne de suivi sous chaque tâche. Ce n'est pas un outil de projet : ni filtres, ni colonnes de statut à la kanban, ni cartes empilées sur fond clair.\n\nLe fil d'échanges garde deux voix : Annette (« Toi ») à droite sur un papier bleuté, Orderic à gauche sur blanc cerné. Tout ce qui vient de Linear et n'a pas de sens pour Annette (identifiant, signature technique, markdown brut) est traduit ou retiré à l'affichage.",
+    "overview": "Chaque demande se lit comme un départ en gare : son titre, l'heure prévue, son état, d'un coup d'œil et à sa place dans une colonne alignée. Le sol est bleu nuit, comme le fond d'un panneau d'affichage, et porte en haut de chaque page la marque « na collabo. ». Tout ce qui se lit ou s'écrit vient s'y poser sur des panneaux blancs. Le jaune ne marque que trois choses : l'action principale, le point du logo et le champ où l'on écrit.\n\nL'app est en mode Operate : la clarté prime sur l'expression. La personnalité tient dans trois choses : le contraste nuit et blanc, la condensée en capitales espacées des cases de statut et des en-têtes de colonnes, et un seul mouvement, la case de statut qui bascule comme une palette quand elle a changé depuis la dernière visite. La densité reste faible : une colonne de 720 px au plus, un panneau par projet, trois colonnes (Tâche · Pour le · Statut), une ligne de suivi sous chaque tâche. Ce n'est pas un outil de projet : ni filtres, ni colonnes de statut à la kanban, ni cartes empilées sur fond clair.\n\nLe fil d'échanges garde deux voix : Annette (« Toi ») à droite sur un papier bleuté, Orderic à gauche sur blanc cerné. Tout ce qui vient de Linear et n'a pas de sens pour Annette (identifiant, signature technique, markdown brut) est traduit ou retiré à l'affichage.",
     "keyCharacteristics": [
-      "Bleu nuit ≈60 % (sol, en-tête, bandeau des nouvelles), blanc ≈30 % (panneaux de lecture et de saisie), jaune quai ≈10 % (action, nouveauté, changement).",
-      "Deux polices : Schibsted Grotesk pour l'interface, Barlow Semi Condensed pour le vocabulaire du tableau (statuts, en-têtes de colonnes, dates).",
+      "Bleu nuit ≈60 % (sol, en-tête, bandeau des nouvelles), blanc ≈30 % (panneaux de lecture et de saisie), jaune ≈10 % (action principale, point du logo, focus des champs, rien d'autre).",
+      "Trois polices : Space Grotesk pour le nom et les titres, Inter pour l'interface, Barlow Semi Condensed pour le vocabulaire du tableau (statuts, en-têtes de colonnes, dates).",
+      "La marque sur toutes les pages : l'icône aux deux bulles (36 px) et « na collabo. » en minuscules, le point final en jaune.",
       "Des lignes alignées sur une grille à trois colonnes, séparées par des filets fins.",
       "Plat : aucune ombre, aucun dégradé ; la profondeur vient du blanc posé sur le bleu nuit.",
       "Un seul mouvement signature, la bascule du statut, coupé sous `prefers-reduced-motion`."
     ],
     "rules": [
       {
-        "name": "The Platform Light Rule",
-        "body": "Le jaune quai sert à l'action, à la nouveauté et au changement, en fond de bouton, de puce ou de cadre, et en texte seulement sur bleu nuit. Jamais en texte sur blanc. Un seul bouton jaune plein par écran.",
+        "name": "The Strict Yellow Rule",
+        "body": "Le jaune n'a que trois usages : le fond du bouton principal (texte bleu nuit), le point final de « na collabo. » et l'anneau de focus des champs. Rien d'autre : ni titre, ni puce, ni cadre, ni bordure de bandeau, ni sélection de texte. Un seul bouton jaune plein par écran.",
         "section": "colors"
       },
       {
-        "name": "The Two Focus Rule",
-        "body": "Anneau de focus de 3 px, décalé de 2 px : jaune sur bleu nuit, bleu nuit dans les panneaux blancs (la variable `--focus` est redéfinie par le panneau).",
+        "name": "The Three Focus Rule",
+        "body": "Anneau de focus de 3 px : blanc sur bleu nuit, bleu nuit dans les panneaux blancs (la variable `--focus` est redéfinie par le panneau), décalés de 2 px ; jaune autour des champs, décalé de 1 px, le contour du champ passant au bleu nuit pour rester lisible sur blanc.",
         "section": "colors"
       },
       {
         "name": "The Board Vocabulary Rule",
-        "body": "La condensée en capitales espacées est réservée à ce que montrerait un panneau de gare : cases de statut, en-têtes de colonnes, titre du bandeau des nouvelles. Les dates gardent la condensée mais en casse normale. Les noms de projet et les titres de tâche restent en grotesque, casse normale.",
+        "body": "La condensée en capitales espacées est réservée à ce que montrerait un panneau de gare : cases de statut, en-têtes de colonnes, titre du bandeau des nouvelles. Les dates gardent la condensée mais en casse normale. Les noms de projet et les titres de tâche restent en Space Grotesk ou en Inter, casse normale.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lowercase Name Rule",
+        "body": "Le nom s'écrit toujours « na collabo », en minuscules ; dans l'en-tête il prend un point final jaune, dans un titre d'onglet il vient après « · ». Space Grotesk ne sert qu'au nom et aux titres, jamais au texte courant.",
         "section": "typography"
       },
       {
@@ -414,25 +418,27 @@
       }
     ],
     "dos": [
-      "**Do** garder les proportions bleu nuit ≈60 %, blanc ≈30 %, jaune quai ≈10 % (The Platform Light Rule).",
+      "**Do** garder les proportions bleu nuit ≈60 %, blanc ≈30 %, jaune ≈10 % (The Strict Yellow Rule).",
+      "**Do** ouvrir chaque page sur l'en-tête de marque : icône de 36 px et « na collabo. » en Space Grotesk, point final jaune (The Lowercase Name Rule).",
       "**Do** poser tout ce qui se lit ou s'écrit (listes de tâches, fil, formulaires) sur un panneau blanc de 16 px de rayon.",
       "**Do** aligner chaque tâche sur la grille titre · Pour le · Statut, et accompagner chaque case de statut de son libellé en clair.",
       "**Do** réserver la condensée en capitales aux statuts, en-têtes de colonnes et titre du bandeau ; dates en condensée casse normale (The Board Vocabulary Rule).",
       "**Do** utiliser le lien étiré : un nom court (le titre ou la phrase), une zone cliquable sur toute la ligne, l'anneau de focus autour de la ligne.",
-      "**Do** passer le focus au jaune sur bleu nuit et au bleu nuit dans les panneaux (The Two Focus Rule).",
+      "**Do** passer le focus au blanc sur bleu nuit, au bleu nuit dans les panneaux et au jaune sur les champs, contour du champ en bleu nuit (The Three Focus Rule).",
       "**Do** donner 44 px à toute cible tactile et 48 px au bouton de la barre du pouce.",
-      "**Do** couper toute animation et transition sous `prefers-reduced-motion` ; le cadre jaune du statut changé reste.",
+      "**Do** couper toute animation et transition sous `prefers-reduced-motion` ; le cadre bleu nuit du statut changé reste.",
       "**Do** écrire au moins à 16 px tout ce qu'Annette lit ou saisit (The 16px Floor Rule).",
       "**Do** traduire tout ce qui vient de Linear : statuts en mots d'Annette (Reçue, Prévue, En cours, Terminée, Annulée), dates en toutes lettres, markdown rendu, signature retirée.",
       "**Do** tutoyer, nommer le destinataire dans les actions (« Confier à Orderic ») et choisir des formulations neutres en genre."
     ],
     "donts": [
-      "**Don't** écrire en jaune sur blanc : le jaune y est illisible ; dans un panneau, il ne sert qu'en fond (puce « En cours », bouton).",
+      "**Don't** employer le jaune hors de ses trois usages (bouton principal, point du logo, focus des champs) : ni titre, ni puce, ni cadre, ni bordure, ni sélection, et jamais en texte sur blanc.",
+      "**Don't** écrire le nom autrement qu'en minuscules (« na collabo »), ni poser le logo horizontal (texte blanc) ailleurs que sur bleu nuit.",
       "**Don't** ajouter d'ombres, de dégradés ou de couche au-dessus des panneaux.",
       "**Don't** écrire une échéance passée en rouge ou avec « en retard ».",
       "**Don't** mettre en capitales un nom de projet, un titre de tâche ou une phrase.",
       "**Don't** transformer le tableau en kanban, en colonnes de statut ou en écran à filtres, ni revenir à des cartes empilées sur fond clair.",
-      "**Don't** mettre deux boutons jaunes pleins sur un même écran, ni doubler un signal (cadre jaune du statut changé et puce « Nouveau » sur la même ligne).",
+      "**Don't** mettre deux boutons jaunes pleins sur un même écran, ni doubler un signal (cadre du statut changé et puce « Nouveau » sur la même ligne).",
       "**Don't** montrer le vocabulaire de Linear (ticket, issue, identifiant ailleurs que dans la référence de bas de page)."
     ]
   }
