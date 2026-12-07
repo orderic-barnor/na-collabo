@@ -2,13 +2,32 @@
 
 import { useActionState, useRef } from "react";
 import { commentAction } from "../../actions";
-import { commentDraftKey, type CommentField, type FormState } from "@/lib/forms";
+import { EMPTY_MESSAGE, commentDraftKey, todayInParis, type CommentField, type FormState } from "@/lib/forms";
+import { addToOutbox, isNetworkError, newClientId } from "@/lib/outbox";
 import { SubmitButton } from "../../ui/SubmitButton";
 import { FieldError } from "../../ui/FieldError";
-import { DraftNote, ShortcutHint, useDraft, useFocusFirstError, useSubmitShortcut } from "../../ui/draft";
+import { DraftNote, ShortcutHint, clearDraft, useDraft, useFocusFirstError, useSubmitShortcut } from "../../ui/draft";
 
-export function CommentForm({ issueId, closedAs }: { issueId: string; closedAs?: string }) {
-  const [state, action] = useActionState(commentAction, {} as FormState<CommentField>);
+export function CommentForm({ issueId, issueTitle, closedAs }: { issueId: string; issueTitle: string; closedAs?: string }) {
+  const [state, action] = useActionState(async (prev: FormState<CommentField>, fd: FormData): Promise<FormState<CommentField>> => {
+    const clientId = newClientId();
+    fd.set("clientId", clientId);
+    // Sans réseau : le message est gardé sur l'appareil et s'affiche « en attente » dans le fil.
+    const keep = async (): Promise<FormState<CommentField>> => {
+      const text = String(fd.get("text") ?? "").trim();
+      if (!text) return { fieldErrors: { text: EMPTY_MESSAGE }, values: { text } };
+      await addToOutbox({ kind: "comment", clientId, createdAt: new Date().toISOString(), day: todayInParis(), state: "pending", issueId, issueTitle, text });
+      clearDraft(commentDraftKey(issueId));
+      return { queued: clientId };
+    };
+    if (!navigator.onLine) return keep();
+    try {
+      return await commentAction(prev, fd);
+    } catch (err) {
+      if (isNetworkError(err) || !navigator.onLine) return keep();
+      throw err;
+    }
+  }, {} as FormState<CommentField>);
   const formRef = useRef<HTMLFormElement>(null);
   const draft = useDraft(formRef, commentDraftKey(issueId), ["text"]);
   useFocusFirstError(formRef, state);
@@ -20,6 +39,11 @@ export function CommentForm({ issueId, closedAs }: { issueId: string; closedAs?:
       {state.error && (
         <div className="error" role="alert">
           {state.error}
+        </div>
+      )}
+      {state.queued && (
+        <div className="notice" role="status">
+          Ton message est gardé sur cet appareil. Il partira tout seul vers Orderic dès que le réseau revient.
         </div>
       )}
       <input type="hidden" name="issueId" value={issueId} />

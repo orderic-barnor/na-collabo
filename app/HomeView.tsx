@@ -9,6 +9,7 @@ import { FlashCleanup } from "./ui/FlashCleanup";
 import { AllSeenNotice, Baseline, RefreshOnReturn } from "./ui/SeenTracker";
 import { LogoutButton } from "./ui/LogoutButton";
 import { StatusHelp } from "./ui/StatusHelp";
+import { KeepForOffline, KeptMark, OfflineBanner, Outbox } from "./ui/Offline";
 
 const LONG_WAIT_MS = 2 * 86_400_000;
 
@@ -46,12 +47,15 @@ export function HomeView({
   activity,
   events,
   ok,
+  asOf,
 }: {
   projects: Project[];
   issues: Issue[];
   activity: Map<string, Activity>;
   events: Event[];
   ok?: string;
+  /** Moment où la liste a été lue dans Linear (dit sans réseau, quand c'est la version gardée qui s'affiche). */
+  asOf?: string;
 }) {
   // La notice ne s'affiche que pour une tâche réellement présente dans la liste.
   const created = ok ? issues.find((i) => i.id === ok) : undefined;
@@ -93,6 +97,11 @@ export function HomeView({
     <>
       <Baseline />
       <RefreshOnReturn />
+      <KeptMark />
+      {/* Sans réseau, Annette peut encore confier une tâche et ouvrir ses tâches en cours. */}
+      <KeepForOffline
+        urls={["/nouvelle", ...issues.filter((i) => isOpen(i.state.type)).map((i) => `/tache/${i.id}`)]}
+      />
       <div className="top">
         <h1>Nos tâches</h1>
         {/* Sur téléphone, ce bouton descend dans une barre en bas, à portée du pouce (voir .thumb-bar). */}
@@ -118,6 +127,8 @@ export function HomeView({
         </div>
       )}
 
+      <OfflineBanner asOf={asOf} />
+      <Outbox />
       <AllSeenNotice />
       <WhatsNew events={events} restInCollapsed={restInCollapsed} />
 

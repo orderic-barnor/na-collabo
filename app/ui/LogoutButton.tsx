@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { logoutAction } from "../actions";
+import { forgetKeptPages } from "./Offline";
 
 /** La session dure 90 jours : on ne se déconnecte pas d'un simple tap accidentel. */
 export function LogoutButton() {
@@ -16,7 +17,7 @@ export function LogoutButton() {
     );
   }
   return (
-    <form action={logoutAction} className="logout logout-confirm" role="group" aria-label="Confirmer la déconnexion">
+    <form action={logoutAction} onSubmit={forgetKeptPages} className="logout logout-confirm" role="group" aria-label="Confirmer la déconnexion">
       <p>Tu devras entrer à nouveau le code d'accès d'Orderic pour revenir.</p>
       <p className="actions">
         <button type="submit" className="btn-quiet" autoFocus>

@@ -264,3 +264,21 @@ form label.choice { display: flex; align-items: center; gap: 10px; min-height: 4
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Hors ligne : bandeau, envois en attente ---------- */
+.offline { margin: 0 0 16px; padding: 10px 14px; background: var(--navy-2); border: 1px solid var(--yellow); border-radius: 12px; color: var(--on-navy); }
+.offline strong { color: var(--yellow); }
+.outbox ul { list-style: none; margin: 0; padding: 0; }
+.outbox-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: center; padding: 12px 0; }
+.outbox-item + .outbox-item { border-top: 1px solid var(--rule-soft); }
+.outbox-what { overflow-wrap: anywhere; }
+.outbox-follow { grid-column: 1 / -1; color: var(--muted); font-size: .9375rem; }
+.outbox-error { color: #7a1010; font-weight: 500; }
+.outbox .notice { margin-top: 4px; }
+/* « En attente » : une case vide du tableau ; « Refusé » : rouge pâle. */
+.badge.queued { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--field-line); }
+.badge.failed { background: #fde4e4; color: #7a1010; }
+.message.pending { border-style: dashed; border-color: var(--field-line); }
+.message.pending .badge { font-size: .8125rem; padding: 3px 6px; }
+.pending-text { white-space: pre-wrap; margin: 0 0 4px; }
+.message.pending .meta { margin: 0; }

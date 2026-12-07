@@ -221,6 +221,8 @@ export async function createIssue(input: {
   title: string;
   details: string;
   dueDate: string | null;
+  /** Identifiant choisi sur l'appareil (UUID) : un même envoi rejoué ne crée jamais deux tâches. */
+  id?: string;
 }): Promise<{ id: string }> {
   // On ne fait JAMAIS confiance au formulaire : on revérifie que le projet est partagé.
   const project = (await getSharedProjects()).find((p) => p.id === input.projectId);
@@ -243,6 +245,7 @@ export async function createIssue(input: {
     }`,
     {
       input: {
+        id: input.id,
         teamId: project.teamId,
         projectId: project.id,
         title: input.title,
@@ -257,11 +260,22 @@ export async function createIssue(input: {
   return { id: d.issueCreate.issue.id };
 }
 
-export async function addComment(issueId: string, text: string): Promise<void> {
+export async function addComment(issueId: string, text: string, id?: string): Promise<void> {
   const issue = await getIssue(issueId); // même cloisonnement que la lecture
   if (!issue) throw new LinearError("Tâche introuvable", true);
   await gql(
     `mutation ($input: CommentCreateInput!) { commentCreate(input: $input) { success } }`,
-    { input: { issueId: issue.id, body: `**${REQUESTER} :** ${text}` } }
+    { input: { id, issueId: issue.id, body: `**${REQUESTER} :** ${text}` } }
   );
+}
+
+/** Un message déjà arrivé dans Linear (envoi rejoué après une coupure) ? */
+export async function commentExists(id: string): Promise<boolean> {
+  try {
+    const d = await gql<{ comment: { id: string } | null }>(`query ($id: String!) { comment(id: $id) { id } }`, { id });
+    return Boolean(d.comment);
+  } catch (e) {
+    if (e instanceof LinearError && e.notFound) return false;
+    throw e;
+  }
 }
