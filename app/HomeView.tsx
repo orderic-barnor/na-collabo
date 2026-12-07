@@ -10,12 +10,24 @@ import { AllSeenNotice, Baseline, RefreshOnReturn } from "./ui/SeenTracker";
 import { LogoutButton } from "./ui/LogoutButton";
 import { StatusHelp } from "./ui/StatusHelp";
 
-/** Ordre dans un projet : ce qui a bougé d'abord, puis les échéances proches, puis le reste. */
-function byPriority(activity: Map<string, Activity>) {
+const LONG_WAIT_MS = 2 * 86_400_000;
+
+/**
+ * Ordre dans un projet : la tâche qu'Annette vient de confier, puis ce qui a bougé, puis ce qui attend
+ * sa réponse depuis plus de 2 jours, puis les échéances proches, puis le reste.
+ */
+function byPriority(activity: Map<string, Activity>, justSent?: string) {
+  const rank = (i: Issue) => {
+    const a = activity.get(i.id);
+    if (i.id === justSent) return 3;
+    if (a?.isNew) return 2;
+    if (a?.waitingSince && Date.now() - Date.parse(a.waitingSince) > LONG_WAIT_MS) return 1;
+    return 0;
+  };
   return (a: Issue, b: Issue) => {
-    const na = activity.get(a.id)?.isNew ? 1 : 0;
-    const nb = activity.get(b.id)?.isNew ? 1 : 0;
-    if (na !== nb) return nb - na;
+    const ra = rank(a);
+    const rb = rank(b);
+    if (ra !== rb) return rb - ra;
     if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
     if (a.dueDate) return -1;
     if (b.dueDate) return 1;
@@ -41,6 +53,20 @@ export function HomeView({
   const created = ok ? issues.find((i) => i.id === ok) : undefined;
   // Les tâches déjà racontées dans « Ce qui a bougé » : leur carte ne répète pas la phrase.
   const summarized = new Set(events.slice(0, WHATS_NEW_MAX).map((e) => e.issueId));
+  // Les projets où il se passe quelque chose d'abord ; un projet sans tâche en cours passe en dernier.
+  const liveness = (p: Project) => {
+    const mine = issues.filter((i) => i.project?.id === p.id);
+    const active = mine.filter((i) => isOpen(i.state.type) || activity.get(i.id)?.relaunched);
+    return active.length === 0 ? -1 : mine.filter((i) => activity.get(i.id)?.isNew || i.id === ok).length * 1000 + active.length;
+  };
+  const sortedProjects = [...projects].sort((a, b) => liveness(b) - liveness(a));
+  // « Et n autres tâches… » : sont-elles toutes rangées dans le repli des tâches closes ?
+  const restInCollapsed = events
+    .slice(WHATS_NEW_MAX)
+    .every((e) => {
+      const i = issues.find((x) => x.id === e.issueId);
+      return i && !isOpen(i.state.type) && !activity.get(i.id)?.relaunched;
+    });
   const card = (t: Issue) => (
     <TaskCard key={t.id} t={t} activity={activity.get(t.id)} inSummary={summarized.has(t.id)} justSent={t.id === ok} />
   );
@@ -59,7 +85,6 @@ export function HomeView({
         </div>
       </div>
       <p className="lead">Ce que tu confies à Orderic, et où ça en est.</p>
-      {issues.length > 0 && <StatusHelp />}
       {/* `ok` n'arrive qu'après une création réussie : le brouillon peut partir dans tous les cas. */}
       {ok && <FlashCleanup params={["ok"]} drafts={[NEW_TASK_DRAFT]} />}
       {ok && (
@@ -75,17 +100,17 @@ export function HomeView({
       )}
 
       <AllSeenNotice />
-      <WhatsNew events={events} />
+      <WhatsNew events={events} restInCollapsed={restInCollapsed} />
 
       {projects.length === 0 && (
         <p className="meta">Orderic n'a encore partagé aucun projet avec toi. Dès qu'il le fera, il apparaîtra ici.</p>
       )}
 
-      {projects.map((p) => {
+      {sortedProjects.map((p) => {
         const mine = issues.filter((i) => i.project?.id === p.id);
         // Une tâche close qu'Annette a relancée redevient active : elle sort du repli.
         const active = (i: Issue) => isOpen(i.state.type) || activity.get(i.id)?.relaunched;
-        const open = mine.filter(active).sort(byPriority(activity));
+        const open = mine.filter(active).sort(byPriority(activity, ok));
         const closed = mine.filter((i) => !active(i));
         const closedNew = closed.filter((i) => activity.get(i.id)?.isNew).length;
         return (
@@ -108,7 +133,7 @@ export function HomeView({
             )}
             {open.map(card)}
             {closed.length > 0 && (
-              <details>
+              <details open={closedNew > 0}>
                 <summary>
                   {closed.length === 1 ? "1 tâche terminée ou annulée" : `${closed.length} tâches terminées ou annulées`}
                   {closedNew > 0 && <span className="badge new">{closedNew === 1 ? "1 nouveauté" : `${closedNew} nouveautés`}</span>}
@@ -119,6 +144,8 @@ export function HomeView({
           </section>
         );
       })}
+
+      {issues.length > 0 && <StatusHelp />}
 
       <LogoutButton />
     </>

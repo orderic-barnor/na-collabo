@@ -10,7 +10,7 @@ export const WHATS_NEW_MAX = 3;
  * « Ce qui a bougé » : une ligne par tâche qu'Orderic a fait avancer depuis la dernière visite.
  * Quand il n'y a rien, une phrase dit où les nouvelles apparaîtront.
  */
-export function WhatsNew({ events }: { events: Event[] }) {
+export function WhatsNew({ events, restInCollapsed }: { events: Event[]; restInCollapsed?: boolean }) {
   if (events.length === 0) {
     return (
       <p className="meta whats-new-empty">
@@ -47,7 +47,8 @@ export function WhatsNew({ events }: { events: Event[] }) {
       <p className="whats-new-foot">
         {rest > 0 && (
           <span className="meta">
-            {rest === 1 ? "Et 1 autre tâche" : `Et ${rest} autres tâches`}, {rest === 1 ? "marquée" : "marquées"} {quote("Nouveau")} plus bas.
+            {rest === 1 ? "Et 1 autre tâche" : `Et ${rest} autres tâches`}, {rest === 1 ? "marquée" : "marquées"} {quote("Nouveau")}{" "}
+            {restInCollapsed ? "dans les tâches terminées ou annulées." : "plus bas."}
           </span>
         )}
         <MarkAllSeenButton />
