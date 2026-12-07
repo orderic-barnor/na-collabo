@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import { ServiceWorkerSetup } from "./ui/Offline";
 import { Barlow_Semi_Condensed, Schibsted_Grotesk } from "next/font/google";
 
 /** Interface : une grotesque nette et lisible. Statuts, dates, en-têtes : une condensée en capitales, façon tableau d'affichage. */
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr" className={`${ui.variable} ${board.variable}`}>
       <body>
         <main>{children}</main>
+        <ServiceWorkerSetup />
       </body>
     </html>
   );

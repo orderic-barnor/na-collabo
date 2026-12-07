@@ -4,6 +4,7 @@ import { requireAuth } from "@/lib/auth";
 import { getSharedProjects } from "@/lib/linear";
 import { todayInParis } from "@/lib/forms";
 import { NewTaskForm } from "./NewTaskForm";
+import { KeptMark, OfflineBanner } from "../ui/Offline";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Confier une tâche · Nos tâches" };
@@ -23,6 +24,8 @@ export default async function NewTask({ searchParams }: { searchParams: Promise<
       </p>
       <h1>Confier une tâche</h1>
       <p className="lead">Orderic la recevra tout de suite dans sa liste.</p>
+      <OfflineBanner />
+      <KeptMark />
       <div className="panel">
         <NewTaskForm
           projects={projects.map(({ id, name }) => ({ id, name }))}

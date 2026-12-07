@@ -16,17 +16,21 @@ import { RichText } from "../../ui/RichText";
 import { CommentForm } from "./CommentForm";
 import { MarkSeen, RefreshOnReturn, ScrollToNew } from "../../ui/SeenTracker";
 import { awaitingReply } from "@/lib/activity";
+import { KeptMark, OfflineBanner, PendingComments } from "../../ui/Offline";
 
 /** Affichage d'une tâche, sans chargement de données (réutilisable avec des données d'exemple). */
 export function TaskView({
   t,
   envoye,
   readUntil,
+  asOf,
 }: {
   t: Issue & { comments: Comment[] };
   envoye?: string;
   /** Repère de lecture (ms) : les messages d'Orderic arrivés après sont précédés de « Nouveau ». */
   readUntil?: number;
+  /** Moment où la page a été lue dans Linear (dit sans réseau, quand c'est la version gardée qui s'affiche). */
+  asOf?: string;
 }) {
   const s = STATUS[t.state.type];
   const due = dueLabel(t.dueDate, t.state.type);
@@ -53,6 +57,8 @@ export function TaskView({
   return (
     <>
       <MarkSeen issueId={t.id} />
+      <OfflineBanner asOf={asOf} />
+      <KeptMark />
       <RefreshOnReturn />
       <p>
         <Link href="/" className="back">
@@ -133,6 +139,7 @@ export function TaskView({
               <RichText>{m.text}</RichText>
             </li>,
           ])}
+          <PendingComments issueId={t.id} />
         </ol>
         {firstNew >= 0 && !envoye && <ScrollToNew id="nouveau" />}
         {waiting && !envoye && (
@@ -158,6 +165,7 @@ export function TaskView({
 
         <CommentForm
           issueId={t.id}
+          issueTitle={t.title}
           closedAs={isOpen(t.state.type) ? undefined : s.label.toLowerCase()}
         />
       </section>

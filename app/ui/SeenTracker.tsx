@@ -93,7 +93,7 @@ export function RefreshOnReturn() {
   useEffect(() => {
     let last = Date.now();
     const onVisible = () => {
-      if (document.visibilityState !== "visible" || Date.now() - last < 60_000) return;
+      if (document.visibilityState !== "visible" || !navigator.onLine || Date.now() - last < 60_000) return;
       last = Date.now();
       startTransition(() => router.refresh());
     };

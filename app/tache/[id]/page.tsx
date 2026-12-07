@@ -24,5 +24,5 @@ export default async function TaskPage({ params, searchParams }: Props) {
   const t = await getIssue(id);
   if (!t) notFound(); // inexistant OU hors des projets partagés : même réponse
 
-  return <TaskView t={t} envoye={envoye} readUntil={readUntil(t.id, await cookies())} />;
+  return <TaskView t={t} envoye={envoye} readUntil={readUntil(t.id, await cookies())} asOf={new Date().toISOString()} />;
 }

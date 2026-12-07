@@ -12,8 +12,12 @@ import { revalidatePath } from "next/cache";
 import { closeSession, isValidCode, openSession, requireAuth, safeNext } from "@/lib/auth";
 import { addComment, createIssue, LinearError } from "@/lib/linear";
 import {
+  EMPTY_MESSAGE,
+  isClientId,
   LINEAR_DOWN,
   PROJECT_GONE,
+  TASK_GONE,
+  validateTask,
   todayInParis,
   type CommentField,
   type FormState,
@@ -52,19 +56,13 @@ export async function createTaskAction(_prev: FormState<TaskField>, formData: Fo
     dueDate: str(formData, "dueDate"),
   };
 
-  const fieldErrors: FormState<TaskField>["fieldErrors"] = {};
-  if (!values.projectId) fieldErrors.projectId = "Choisis le projet concerné.";
-  if (!values.title) fieldErrors.title = "Écris en quelques mots ce qu'il faut faire.";
-  else if (values.title.length > 200) fieldErrors.title = "Le titre est trop long : 200 caractères au maximum.";
-  if (values.dueDate) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(values.dueDate)) fieldErrors.dueDate = "Cette date n'est pas valide.";
-    else if (values.dueDate < todayInParis()) fieldErrors.dueDate = "Cette date est déjà passée. Choisis aujourd'hui ou plus tard.";
-  }
+  const fieldErrors = validateTask(values, todayInParis());
   if (Object.keys(fieldErrors).length > 0) return { fieldErrors, values };
+  const clientId = formData.get("clientId");
 
   let id: string;
   try {
-    ({ id } = await createIssue({ ...values, dueDate: values.dueDate || null }));
+    ({ id } = await createIssue({ ...values, dueDate: values.dueDate || null, id: isClientId(clientId) ? clientId : undefined }));
   } catch (e) {
     console.error("createTaskAction", e);
     const msg = e instanceof LinearError && e.message === "Projet non autorisé"
@@ -80,15 +78,16 @@ export async function commentAction(_prev: FormState<CommentField>, formData: Fo
   const issueId = str(formData, "issueId");
   await requireAuth(`/tache/${issueId}`);
   const text = str(formData, "text").trim();
-  if (!text) return { fieldErrors: { text: "Écris ton message avant de l'envoyer." }, values: { text } };
+  if (!text) return { fieldErrors: { text: EMPTY_MESSAGE }, values: { text } };
+  const clientId = formData.get("clientId");
 
   try {
-    await addComment(issueId, text);
+    await addComment(issueId, text, isClientId(clientId) ? clientId : undefined);
   } catch (e) {
     console.error("commentAction", e);
     const gone = e instanceof LinearError && e.notFound;
     return {
-      error: gone ? "Cette tâche n'est plus partagée avec toi : ton message n'a pas pu partir. Copie-le et envoie-le à Orderic par SMS ou WhatsApp : il pourra la repartager." : LINEAR_DOWN,
+      error: gone ? TASK_GONE : LINEAR_DOWN,
       values: { text },
     };
   }

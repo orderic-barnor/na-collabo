@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createTaskAction } from "../actions";
-import { NEW_TASK_DRAFT, PROJECT_GONE, type FormState, type TaskField } from "@/lib/forms";
+import { NEW_TASK_DRAFT, PROJECT_GONE, todayInParis, validateTask, type FormState, type TaskField } from "@/lib/forms";
+import { addToOutbox, isNetworkError, newClientId } from "@/lib/outbox";
 import { SubmitButton } from "../ui/SubmitButton";
 import { FieldError, errorProps } from "../ui/FieldError";
-import { DraftNote, ShortcutHint, useDraft, useFocusFirstError, useSubmitShortcut } from "../ui/draft";
+import { DraftNote, ShortcutHint, clearDraft, useDraft, useFocusFirstError, useSubmitShortcut } from "../ui/draft";
 
 export function NewTaskForm({
   projects,
@@ -18,7 +19,36 @@ export function NewTaskForm({
   today: string;
   defaultProjectId?: string;
 }) {
-  const [state, action] = useActionState(createTaskAction, {} as FormState<TaskField>);
+  const router = useRouter();
+  const [state, action] = useActionState(async (prev: FormState<TaskField>, fd: FormData): Promise<FormState<TaskField>> => {
+    // L'identifiant de l'envoi est choisi ici : rejoué après une coupure, il ne crée pas de doublon.
+    const clientId = newClientId();
+    fd.set("clientId", clientId);
+    // Sans réseau : la demande est vérifiée ici, gardée sur l'appareil, et partira toute seule.
+    const keep = async (): Promise<FormState<TaskField>> => {
+      const values = {
+        projectId: String(fd.get("projectId") ?? ""),
+        title: String(fd.get("title") ?? "").trim(),
+        details: String(fd.get("details") ?? "").trim(),
+        dueDate: String(fd.get("dueDate") ?? ""),
+      };
+      const day = todayInParis();
+      const fieldErrors = validateTask(values, day);
+      if (Object.keys(fieldErrors).length > 0) return { fieldErrors, values };
+      const projectName = projects.find((p) => p.id === values.projectId)?.name ?? "";
+      await addToOutbox({ kind: "task", clientId, createdAt: new Date().toISOString(), day, state: "pending", projectName, ...values });
+      clearDraft(NEW_TASK_DRAFT);
+      router.push(`/?attente=${clientId}`);
+      return { queued: clientId };
+    };
+    if (!navigator.onLine) return keep();
+    try {
+      return await createTaskAction(prev, fd);
+    } catch (err) {
+      if (isNetworkError(err) || !navigator.onLine) return keep();
+      throw err;
+    }
+  }, {} as FormState<TaskField>);
   const formRef = useRef<HTMLFormElement>(null);
   const draft = useDraft(formRef, NEW_TASK_DRAFT, ["projectId", "title", "details", "dueDate"]);
   useFocusFirstError(formRef, state);
@@ -34,7 +64,6 @@ export function NewTaskForm({
     else if (el) el.value = "";
   }, [otherProject]);
   // Projet retiré du partage pendant la saisie : on relit la liste (la saisie reste en place).
-  const router = useRouter();
   useEffect(() => {
     if (state.error === PROJECT_GONE) router.refresh();
   }, [state, router]);

@@ -14,5 +14,5 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ o
   const [issues, comments] = await Promise.all([getIssues(ids), getRecentComments(ids)]);
   const { byIssue, events } = computeActivity(issues, comments, await cookies());
 
-  return <HomeView projects={projects} issues={issues} activity={byIssue} events={events} ok={ok} />;
+  return <HomeView projects={projects} issues={issues} activity={byIssue} events={events} ok={ok} asOf={new Date().toISOString()} />;
 }
