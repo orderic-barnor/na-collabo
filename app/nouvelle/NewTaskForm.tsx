@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useRef, useState } from "react";
+import { useActionState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { createTaskAction } from "../actions";
-import { NEW_TASK_DRAFT, type FormState, type TaskField } from "@/lib/forms";
+import { NEW_TASK_DRAFT, PROJECT_GONE, type FormState, type TaskField } from "@/lib/forms";
 import { SubmitButton } from "../ui/SubmitButton";
 import { FieldError, errorProps } from "../ui/FieldError";
 import { DraftNote, ShortcutHint, useDraft, useFocusFirstError, useSubmitShortcut } from "../ui/draft";
@@ -22,17 +23,21 @@ export function NewTaskForm({
   const draft = useDraft(formRef, NEW_TASK_DRAFT, ["projectId", "title", "details", "dueDate"]);
   useFocusFirstError(formRef, state);
   useSubmitShortcut(formRef);
-  // Brouillon écrit pour un autre projet que celui choisi en arrivant (« + Confier ici ») : on le dit.
-  const [movedBack, setMovedBack] = useState(false);
+  // Brouillon écrit pour un autre projet que celui du lien suivi (« + Confier ici ») : aucun projet
+  // n'est coché, Annette choisit elle-même (l'envoi est refusé tant qu'elle ne l'a pas fait).
   const draftProject = projects.find((p) => p.id === draft.saved.projectId);
-  const otherProject =
-    !movedBack && draftProject && defaultProjectId && draftProject.id !== defaultProjectId ? draftProject : undefined;
-  const moveBack = () => {
+  const otherProject = draftProject && defaultProjectId && draftProject.id !== defaultProjectId ? draftProject : undefined;
+  useEffect(() => {
+    if (!otherProject) return;
     const el = formRef.current?.elements.namedItem("projectId") as HTMLSelectElement | RadioNodeList | null;
-    if (el && draftProject) el.value = draftProject.id;
-    formRef.current?.dispatchEvent(new Event("change"));
-    setMovedBack(true);
-  };
+    if (el instanceof RadioNodeList) el.forEach((r) => ((r as HTMLInputElement).checked = false));
+    else if (el) el.value = "";
+  }, [otherProject]);
+  // Projet retiré du partage pendant la saisie : on relit la liste (la saisie reste en place).
+  const router = useRouter();
+  useEffect(() => {
+    if (state.error === PROJECT_GONE) router.refresh();
+  }, [state, router]);
   // Jusqu'à 4 projets, ils sont tous visibles d'un coup d'œil ; au-delà, une liste déroulante.
   const asRadios = projects.length <= 4;
 
@@ -48,10 +53,9 @@ export function NewTaskForm({
       <DraftNote draft={draft}>
         {otherProject && (
           <>
-            Il était pour {"\u00ab\u00a0"}{otherProject.name}{"\u00a0\u00bb"}.{" "}
-            <button type="button" className="link-button" onClick={moveBack}>
-              Le remettre dans ce projet
-            </button>
+            Il était pour {"\u00ab\u00a0"}
+            {otherProject.name}
+            {"\u00a0\u00bb"} : choisis le projet ci-dessous avant d'envoyer.
           </>
         )}
       </DraftNote>

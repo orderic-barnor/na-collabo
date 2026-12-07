@@ -6,7 +6,7 @@ import { NEW_TASK_DRAFT } from "@/lib/forms";
 import { TaskCard } from "./ui/TaskCard";
 import { WHATS_NEW_MAX, WhatsNew } from "./ui/WhatsNew";
 import { FlashCleanup } from "./ui/FlashCleanup";
-import { Baseline, RefreshOnReturn } from "./ui/SeenTracker";
+import { AllSeenNotice, Baseline, RefreshOnReturn } from "./ui/SeenTracker";
 import { LogoutButton } from "./ui/LogoutButton";
 import { StatusHelp } from "./ui/StatusHelp";
 
@@ -74,6 +74,7 @@ export function HomeView({
         </div>
       )}
 
+      <AllSeenNotice />
       <WhatsNew events={events} />
 
       {projects.length === 0 && (
@@ -82,8 +83,10 @@ export function HomeView({
 
       {projects.map((p) => {
         const mine = issues.filter((i) => i.project?.id === p.id);
-        const open = mine.filter((i) => isOpen(i.state.type)).sort(byPriority(activity));
-        const closed = mine.filter((i) => !isOpen(i.state.type));
+        // Une tâche close qu'Annette a relancée redevient active : elle sort du repli.
+        const active = (i: Issue) => isOpen(i.state.type) || activity.get(i.id)?.relaunched;
+        const open = mine.filter(active).sort(byPriority(activity));
+        const closed = mine.filter((i) => !active(i));
         const closedNew = closed.filter((i) => activity.get(i.id)?.isNew).length;
         return (
           <section key={p.id}>

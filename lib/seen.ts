@@ -54,9 +54,16 @@ export function ensureBaseline() {
   if (!readCookie(BASELINE_COOKIE)) writeCookie(BASELINE_COOKIE, String(Math.floor((Date.now() - CATCH_UP_MS) / 1000)));
 }
 
-/** « Tout marquer comme vu » : plus rien d'antérieur à maintenant n'est « Nouveau ». */
-export function markAllSeen() {
+/** « Tout marquer comme vu » : plus rien d'antérieur à maintenant n'est « Nouveau ». Renvoie l'ancien repère. */
+export function markAllSeen(): string | undefined {
+  const previous = readCookie(BASELINE_COOKIE);
   writeCookie(BASELINE_COOKIE, String(Math.floor(Date.now() / 1000)));
+  return previous;
+}
+
+/** Annule « Tout marquer comme vu » : l'ancien repère revient. */
+export function restoreBaseline(previous: string | undefined) {
+  writeCookie(BASELINE_COOKIE, previous ?? String(Math.floor((Date.now() - CATCH_UP_MS) / 1000)));
 }
 
 /** Annette a ouvert cette tâche : sa pastille « Nouveau » disparaît. */

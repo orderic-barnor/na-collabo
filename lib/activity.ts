@@ -1,4 +1,5 @@
-import type { Issue, RecentComment, StateType } from "./linear";
+import type { Comment, Issue, RecentComment, StateType } from "./linear";
+import { isOpen } from "./status";
 import { toMessage, type Message } from "./messages";
 import { BASELINE_COOKIE, CATCH_UP_MS, SEEN_COOKIE, parseSeen, seenKey } from "./seen";
 
@@ -15,8 +16,10 @@ export type Event = {
   /** Pour un message : un extrait en texte simple. Pour un statut : la phrase complète. */
   text: string;
   author: string;
-  /** Une seule ligne par tâche : si Orderic a aussi changé le statut, on le dit en complément. */
-  also?: string;
+  /** Une seule ligne par tâche : si Orderic a aussi changé le statut, on le dit en complément, avec son heure. */
+  also?: { text: string; at: string };
+  /** Moment le plus récent de la ligne (message ou statut), pour l'ordre de la liste. */
+  sortAt: string;
 };
 
 export type Activity = {
@@ -26,7 +29,25 @@ export type Activity = {
   news?: { text: string; at: string };
   /** Moment de la dernière action d'Orderic (message ou statut), pour trier. */
   latestAt?: string;
+  /** Le dernier mot est à Annette et attend une réponse (tâche ouverte, ou relancée après sa clôture). */
+  waitingSince?: string;
+  /** Tâche close qu'Annette a relancée : elle sort du repli « terminées ou annulées ». */
+  relaunched?: boolean;
 };
+
+/**
+ * Le dernier message est-il une question d'Annette restée sans réponse ?
+ * Sur une tâche close, seulement s'il a été écrit après la clôture (c'est une relance).
+ */
+export function awaitingReply(
+  issue: Pick<Issue, "state" | "completedAt" | "canceledAt">,
+  last: Message | undefined
+): { since: string; relaunched: boolean } | undefined {
+  if (!last?.fromMe) return undefined;
+  if (isOpen(issue.state.type)) return { since: last.createdAt, relaunched: false };
+  const closedAt = issue.completedAt ?? issue.canceledAt;
+  return closedAt && last.createdAt > closedAt ? { since: last.createdAt, relaunched: true } : undefined;
+}
 
 /** Guillemets français avec espaces insécables : jamais de « » » seul en début de ligne. */
 export const quote = (s: string) => `«\u00a0${s}\u00a0»`;
@@ -61,23 +82,29 @@ export function computeActivity(
   // Appareil neuf (pas encore de repère) : on rattrape la dernière semaine, comme le fera le cookie.
   const baseline = Number.isFinite(baselineRaw) && baselineRaw > 0 ? baselineRaw * 1000 : Date.now() - CATCH_UP_MS;
 
-  const byIssueComments = new Map<string, RecentComment[]>();
-  for (const c of comments) {
-    const list = byIssueComments.get(c.issueId) ?? [];
-    list.push(c);
-    byIssueComments.set(c.issueId, list);
-  }
+  // Messages récents (30 jours) + les 3 derniers de chaque tâche (quel que soit leur âge), sans doublon.
+  const byIssueComments = new Map<string, Map<string, Comment>>();
+  const add = (issueId: string, c: Comment) => {
+    const m = byIssueComments.get(issueId) ?? new Map<string, Comment>();
+    m.set(c.id, c);
+    byIssueComments.set(issueId, m);
+  };
+  for (const c of comments) add(c.issueId, c);
+  for (const issue of issues) for (const c of issue.latestComments ?? []) add(issue.id, c);
 
   const byIssue = new Map<string, Activity>();
   const events: Event[] = [];
 
   for (const issue of issues) {
-    const seenAt = Math.max(seen.get(seenKey(issue.id)) ?? 0, baseline);
-    const msgs = (byIssueComments.get(issue.id) ?? [])
+    const msgs = [...(byIssueComments.get(issue.id)?.values() ?? [])]
       .map(toMessage)
       .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
     const lastMessage = msgs.at(-1);
     const lastFromOrderic = msgs.filter((m) => !m.fromMe).at(-1);
+    // Lu, d'après Linear lui-même : ce qui précède le dernier message d'Annette, elle l'a forcément vu
+    // (sur n'importe quel appareil). Le cookie complète pour les tâches ouvertes sans y répondre.
+    const lastMine = msgs.filter((m) => m.fromMe).at(-1);
+    const seenAt = Math.max(seen.get(seenKey(issue.id)) ?? 0, baseline, lastMine ? Date.parse(lastMine.createdAt) : 0);
 
     const status = STATUS_EVENT[issue.state.type];
     const statusAt = status ? (issue[status.field] as string | null | undefined) : undefined;
@@ -91,6 +118,7 @@ export function computeActivity(
         kind: "message",
         text: excerpt(lastFromOrderic.text),
         author: lastFromOrderic.author,
+        sortAt: lastFromOrderic.createdAt,
       });
     }
     if (status && statusAt && Date.parse(statusAt) > seenAt) {
@@ -101,6 +129,7 @@ export function computeActivity(
         kind: "status",
         text: status.text(issue.title),
         author: "Orderic",
+        sortAt: statusAt,
       });
     }
     const latestAt = [lastFromOrderic?.createdAt, statusAt ?? undefined].filter(Boolean).sort().at(-1);
@@ -109,14 +138,28 @@ export function computeActivity(
     // le changement de statut en complément.
     const message = candidates.find((c) => c.kind === "message");
     const statusEvent = candidates.find((c) => c.kind === "status");
-    if (message) events.push(statusEvent ? { ...message, at: newest.at, also: status!.note } : message);
+    // Chaque élément garde sa propre heure : le message à l'heure du message, le statut à la sienne.
+    if (message)
+      events.push(
+        statusEvent
+          ? { ...message, also: { text: status!.note, at: statusEvent.at }, sortAt: newest.at }
+          : message
+      );
     else if (statusEvent) events.push(statusEvent);
     const news = newest
       ? { text: newest.kind === "message" ? `${newest.author} t'a répondu` : status!.note, at: newest.at }
       : undefined;
-    byIssue.set(issue.id, { lastMessage, isNew: candidates.length > 0, latestAt, news });
+    const waiting = awaitingReply(issue, lastMessage);
+    byIssue.set(issue.id, {
+      lastMessage,
+      isNew: candidates.length > 0,
+      latestAt,
+      news,
+      waitingSince: waiting?.since,
+      relaunched: waiting?.relaunched,
+    });
   }
 
-  events.sort((a, b) => b.at.localeCompare(a.at));
+  events.sort((a, b) => b.sortAt.localeCompare(a.sortAt));
   return { byIssue, events };
 }

@@ -6,7 +6,8 @@ import { STATUS, dueLabel, formatDateTime, formatDay, isOpen, statusSince, waiti
 import { FlashCleanup } from "../../ui/FlashCleanup";
 import { RichText } from "../../ui/RichText";
 import { CommentForm } from "./CommentForm";
-import { MarkSeen } from "../../ui/SeenTracker";
+import { MarkSeen, RefreshOnReturn } from "../../ui/SeenTracker";
+import { awaitingReply } from "@/lib/activity";
 
 /** Affichage d'une tâche, sans chargement de données (réutilisable avec des données d'exemple). */
 export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; envoye?: string }) {
@@ -19,11 +20,13 @@ export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; en
   const last = messages.length - 1;
   // Le dernier mot est à Annette et la tâche est ouverte : on dit depuis quand elle attend.
   const lastMsg = messages[last];
-  const waiting = lastMsg?.fromMe && isOpen(t.state.type) ? waitingFor(lastMsg.createdAt) : null;
+  const awaiting = awaitingReply(t, lastMsg);
+  const waiting = awaiting ? waitingFor(awaiting.since) : null;
 
   return (
     <>
       <MarkSeen issueId={t.id} />
+      <RefreshOnReturn />
       <p>
         <Link href="/" className="back">
           ← Nos tâches
@@ -77,7 +80,9 @@ export function TaskView({ t, envoye }: { t: Issue & { comments: Comment[] }; en
         ))}
       </ol>
       {waiting && !envoye && (
-        <p className="meta waiting">Pas encore de réponse d'Orderic, {waiting}.</p>
+        <p className="meta waiting">
+          {awaiting?.relaunched ? "Ta relance n'a pas encore de réponse d'Orderic" : "Pas encore de réponse d'Orderic"}, {waiting}.
+        </p>
       )}
 
       {envoye && (

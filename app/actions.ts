@@ -13,6 +13,7 @@ import { closeSession, isValidCode, openSession, requireAuth, safeNext } from "@
 import { addComment, createIssue, LinearError } from "@/lib/linear";
 import {
   LINEAR_DOWN,
+  PROJECT_GONE,
   todayInParis,
   type CommentField,
   type FormState,
@@ -67,7 +68,7 @@ export async function createTaskAction(_prev: FormState<TaskField>, formData: Fo
   } catch (e) {
     console.error("createTaskAction", e);
     const msg = e instanceof LinearError && e.message === "Projet non autorisé"
-      ? "Ce projet n'est plus partagé avec toi. Choisis-en un autre."
+      ? PROJECT_GONE
       : LINEAR_DOWN;
     return { error: msg, values };
   }
@@ -87,7 +88,7 @@ export async function commentAction(_prev: FormState<CommentField>, formData: Fo
     console.error("commentAction", e);
     const gone = e instanceof LinearError && e.notFound;
     return {
-      error: gone ? "Cette tâche n'est plus partagée avec toi : ton message n'a pas pu partir." : LINEAR_DOWN,
+      error: gone ? "Cette tâche n'est plus partagée avec toi : ton message n'a pas pu partir. Copie-le et envoie-le à Orderic par SMS ou WhatsApp : il pourra la repartager." : LINEAR_DOWN,
       values: { text },
     };
   }
