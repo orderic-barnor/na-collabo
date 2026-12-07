@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T16:45:42.108031+00:00",
+  "generatedAt": "2026-12-07T19:07:18Z",
   "title": "Design System: Nos tâches",
   "extensions": {
     "colorMeta": {
@@ -378,16 +378,27 @@
           "oklch(84% 0.054 20)",
           "oklch(95% 0.034 20)"
         ]
+      },
+      "paper-mine-edge": {
+        "role": "neutral",
+        "displayName": "Contour du papier d'Annette",
+        "canonical": "#e3dcd3",
+        "tonalRamp": [
+          "oklch(15% 0.003 78)",
+          "oklch(26% 0.005 78)",
+          "oklch(38% 0.006 78)",
+          "oklch(49% 0.008 78)",
+          "oklch(61% 0.008 78)",
+          "oklch(72% 0.006 78)",
+          "oklch(84% 0.005 78)",
+          "oklch(95% 0.003 78)"
+        ]
       }
     },
     "typographyMeta": {
       "headline": {
         "displayName": "Titre de page",
         "purpose": "Titre de page et titre d'une tâche (équilibré)."
-      },
-      "section-label": {
-        "displayName": "Intertitre",
-        "purpose": "Nom de projet et « Échanges »."
       },
       "body": {
         "displayName": "Texte",
@@ -404,6 +415,10 @@
       "badge": {
         "displayName": "Pastille",
         "purpose": "Libellé de statut."
+      },
+      "section-title": {
+        "displayName": "Intertitre",
+        "purpose": "Nom de projet en casse normale, « Ce qui a bougé », « Échanges »."
       }
     },
     "shadows": [],
@@ -419,7 +434,13 @@
         "purpose": "Squelettes de chargement uniquement."
       }
     ],
-    "breakpoints": []
+    "breakpoints": [
+      {
+        "name": "phone",
+        "maxWidth": "599px",
+        "purpose": "L'action principale de l'accueil passe dans la barre du pouce, fixée en bas."
+      }
+    ]
   },
   "components": [
     {
@@ -466,9 +487,9 @@
       "name": "Fil d'échanges",
       "kind": "custom",
       "refersTo": "message-from-me",
-      "description": "Deux voix : « Toi » à droite sur papier chaud, Orderic à gauche sur feuille blanche.",
-      "html": "<ol class=\"ds-thread\"><li class=\"ds-msg ds-them\"><p class=\"ds-h\"><strong>Orderic</strong> · hier à 21 h 40</p>Première version envoyée, dis-moi si le <strong>format</strong> te va.</li><li class=\"ds-msg ds-me\"><p class=\"ds-h\"><strong>Toi</strong> · aujourd'hui à 16 h 40</p>Parfait pour moi, juste <em>le logo</em> un peu plus grand.</li></ol>",
-      "css": ".ds-thread { list-style: none; margin: 0; padding: 0; max-width: 600px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-msg { max-width: 88%; border: 1px solid #e8e3dd; border-radius: 12px; padding: 10px 14px; margin: 10px 0; } .ds-them { background: #fff; } .ds-me { margin-left: auto; background: #f3efe9; } .ds-h { margin: 0 0 4px; color: #5f5852; } .ds-h strong { color: #1d1b19; }"
+      "description": "Deux voix : « Toi → Orderic » à droite sur papier chaud, « Orderic → toi » à gauche sur feuille blanche au contour plus net.",
+      "html": "<ol class=\"ds-thread\"><li class=\"ds-msg ds-them\"><p class=\"ds-h\"><strong>Orderic</strong><span class=\"ds-to\"> → toi</span> · hier à 21 h 40</p>Première version envoyée, dis-moi si le <strong>format</strong> te va.</li><li class=\"ds-msg ds-me\"><p class=\"ds-h\"><strong>Toi</strong><span class=\"ds-to\"> → Orderic</span> · aujourd'hui à 16 h 40</p>Parfait pour moi, juste <em>le logo</em> un peu plus grand.</li></ol>",
+      "css": ".ds-thread { list-style: none; margin: 0; padding: 0; max-width: 600px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-msg { max-width: 88%; border: 1px solid #e8e3dd; border-radius: 12px; padding: 10px 14px; margin: 10px 0; } .ds-them { background: #fff; border-color: #958c84; } .ds-me { margin-left: auto; background: #f3efe9; border-color: #e3dcd3; } .ds-h { margin: 0 0 4px; color: #5f5852; } .ds-h strong { color: #1d1b19; } .ds-to { color: #5f5852; }"
     },
     {
       "name": "Bandeaux de message",
@@ -476,6 +497,54 @@
       "description": "Confirmation qui nomme la tâche ; panne expliquée sans jargon.",
       "html": "<div class=\"ds-ok\"><a href=\"#\">« Affiche du 20 »</a> est bien arrivée. Orderic la voit dans sa liste.</div><div class=\"ds-ko\">La liste d'Orderic ne répond pas pour l'instant. Rien n'est perdu : réessaie dans un moment.</div>",
       "css": ".ds-ok, .ds-ko { border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-ok { background: #e8f5e9; border: 1px solid #a5d6a7; } .ds-ok a { color: inherit; font-weight: 600; } .ds-ko { background: #ffebee; border: 1px solid #ef9a9a; }"
+    },
+    {
+      "name": "Carte avec nouvelle",
+      "kind": "card",
+      "refersTo": "badge-new",
+      "description": "Pastille « Nouveau » à l'encre noire (14 px), lien sur le titre seulement, échéance passée sans rouge.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-row\"><a class=\"ds-ct\" href=\"#\">Affiche pour l'événement du 20</a><span class=\"ds-b\">En cours</span></span><span class=\"ds-m\">Pour le 1er décembre, c'est passé</span><span class=\"ds-m\"><span class=\"ds-new\">Nouveau</span> Orderic l'a commencée · aujourd'hui à 13 h 25</span></div>",
+      "css": ".ds-card { display: block; max-width: 420px; background: #fff; border: 1px solid #958c84; border-radius: 12px; padding: 12px 14px; text-decoration: none; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; } .ds-b { font-size: .875rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: #fbecd0; color: #7a4a00; white-space: nowrap; } .ds-m { display: block; color: #5f5852; font-size: .9375rem; margin-top: 2px; } .ds-new { background: #1d1b19; color: #fff; font-size: .875rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; } .ds-ct { font-weight: 700; color: inherit; text-decoration: none; } .ds-late { font-weight: 600; color: #1d1b19; }"
+    },
+    {
+      "name": "Ce qui a bougé",
+      "kind": "custom",
+      "refersTo": "whats-new",
+      "description": "Une ligne par tâche, 3 au plus, statut en complément ; pied « Tout marquer comme vu ».",
+      "html": "<section class=\"ds-wn\"><h2>Ce qui a bougé</h2><ul><li><a href=\"#\"><strong>Orderic a terminé «&nbsp;Bannière site&nbsp;»</strong><span class=\"ds-t\">aujourd'hui à 15 h 25</span></a></li><li><a href=\"#\"><strong>Orderic t'a répondu</strong> sur «&nbsp;Affiche&nbsp;»<span class=\"ds-q\">«&nbsp;Première version envoyée par mail…&nbsp;»</span><span class=\"ds-t\">hier à 22 h 25 · Orderic l'a commencée</span></a></li></ul><p class=\"ds-f\"><button class=\"ds-lb\">Tout marquer comme vu</button></p></section>",
+      "css": ".ds-wn { max-width: 420px; background: #fff; border: 1px solid #e8e3dd; border-radius: 12px; padding: 4px 14px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-wn h2 { font-size: 1.0625rem; margin: 12px 0 4px; } .ds-wn ul { list-style: none; margin: 0; padding: 0; } .ds-wn li + li { border-top: 1px solid #e8e3dd; } .ds-wn a { display: block; padding: 10px 0; text-decoration: none; color: inherit; } .ds-q, .ds-t { display: block; } .ds-t { color: #5f5852; font-size: .9375rem; } .ds-f { margin: 0; border-top: 1px solid #e8e3dd; text-align: right; } .ds-lb { min-height: 44px; background: none; border: 0; padding: 10px 0; font: inherit; color: #5f5852; text-decoration: underline; cursor: pointer; }"
+    },
+    {
+      "name": "Brouillon retrouvé",
+      "kind": "custom",
+      "refersTo": "draft-note",
+      "description": "La saisie revient, même après « Finir plus tard » ; « Effacer » se rattrape 8 secondes.",
+      "html": "<p class=\"ds-dn\">On a gardé ton brouillon. <button class=\"ds-lb\">Effacer</button></p>",
+      "css": ".ds-dn { max-width: 420px; display: flex; gap: 0 8px; align-items: baseline; margin: 0; padding: 4px 14px; background: #f3efe9; border-radius: 10px; color: #5f5852; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; } .ds-lb { background: none; border: 0; padding: 8px 0; font: inherit; color: #5f5852; text-decoration: underline; cursor: pointer; }"
+    },
+    {
+      "name": "Confirmation de déconnexion",
+      "kind": "custom",
+      "refersTo": "button-quiet",
+      "description": "Une feuille qui prévient, un bouton quiet, une sortie « Rester ici ».",
+      "html": "<div class=\"ds-lc\"><p>Tu devras entrer à nouveau le code d'accès d'Orderic pour revenir.</p><div class=\"ds-a\"><button class=\"ds-q\">Me déconnecter</button><button class=\"ds-l\">Rester ici</button></div></div>",
+      "css": ".ds-lc { max-width: 420px; padding: 12px 14px; background: #fff; border: 1px solid #e8e3dd; border-radius: 12px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-lc p { margin: 0 0 8px; } .ds-a { display: flex; gap: 8px 20px; align-items: center; } .ds-q { min-height: 44px; padding: 10px 16px; font: inherit; font-weight: 600; color: #1d1b19; background: #fff; border: 1px solid #958c84; border-radius: 10px; cursor: pointer; } .ds-q:hover { border-color: #1d1b19; } .ds-l { background: none; border: 0; padding: 10px 0; font: inherit; color: #5f5852; text-decoration: underline; cursor: pointer; }"
+    },
+    {
+      "name": "Barre du pouce",
+      "kind": "custom",
+      "refersTo": "thumb-bar",
+      "description": "Sous 600 px, l'action principale de l'accueil, fixée en bas, sans ombre.",
+      "html": "<div class=\"ds-tb\"><a class=\"ds-tbb\" href=\"#\">+ Confier une tâche</a></div>",
+      "css": ".ds-tb { max-width: 390px; padding: 12px 16px; background: #faf8f5; border-top: 1px solid #e8e3dd; } .ds-tbb { display: block; text-align: center; min-height: 48px; box-sizing: border-box; padding: 12px 16px; background: #c2185b; color: #fff; border-radius: 10px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; font-weight: 600; text-decoration: none; } .ds-tbb:hover { background: #a3134c; }"
+    },
+    {
+      "name": "Choix du projet",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Jusqu'à 4 projets : des feuilles à cocher visibles d'un coup d'œil.",
+      "html": "<fieldset class=\"ds-ch\"><legend>Projet</legend><label class=\"ds-c\"><input type=\"radio\" name=\"ds-p\" checked> <span>Annette — Applications</span></label><label class=\"ds-c\"><input type=\"radio\" name=\"ds-p\"> <span>LBA — Affiches &amp; vidéos</span></label></fieldset>",
+      "css": ".ds-ch { border: 0; padding: 0; margin: 0; max-width: 420px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-ch legend { font-weight: 600; margin: 0 0 4px; padding: 0; } .ds-c { display: flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; margin: 0 0 8px; padding: 10px 14px; background: #fff; border: 1px solid #958c84; border-radius: 10px; cursor: pointer; } .ds-c:has(:checked) { border-color: #1d1b19; font-weight: 600; } .ds-c input { width: 20px; height: 20px; margin: 0; accent-color: #c2185b; }"
     }
   ],
   "narrative": {
@@ -491,36 +560,37 @@
     "rules": [
       {
         "name": "The One Ink Rule",
-        "body": "Le magenta d'encre est réservé à ce qu'Annette peut faire. Une information, un statut ou une décoration ne le portent jamais.",
-        "section": "colors"
+        "body": "Le magenta d'encre est réservé à ce qu'Annette peut faire, et un seul élément magenta plein par écran. Une information, un statut, une nouveauté ou une décoration ne le portent jamais : la pastille « Nouveau » est à l'encre noire. Les liens secondaires sont gris au repos et ne passent au magenta qu'au survol."
       },
       {
         "name": "The 16px Floor Rule",
-        "body": "Le texte qu'Annette lit ou saisit ne descend jamais sous 16 px. Seules la meta (15 px) et la pastille (14 px) descendent en dessous, et jamais pour une consigne, une erreur, un auteur de message ou une action.",
-        "section": "typography"
+        "body": "Le texte qu'Annette lit ou saisit ne descend jamais sous 16 px. Seules la meta (15 px) et la pastille (14 px) descendent en dessous, et jamais pour une consigne, une erreur, un auteur de message ou une action."
       },
       {
         "name": "The Paper Stack Rule",
-        "body": "Deux niveaux seulement : le papier (fond) et la feuille (carte, champ, description). Aucune troisième couche ni ombre portée.",
-        "section": "elevation"
+        "body": "Deux niveaux seulement : le papier (fond) et la feuille (carte, champ, description). Aucune troisième couche ni ombre portée."
       }
     ],
     "dos": [
-      "Do réserver le magenta d'encre (#c2185b) aux actions (The One Ink Rule).",
-      "Do rester sur deux niveaux, papier crème et feuille blanche, séparés par une bordure de 1 px en #e8e3dd.",
-      "Do garder une colonne unique de 640 px maximum, qui fonctionne au doigt comme à la souris.",
-      "Do écrire au moins à 16 px tout ce qu'Annette lit ou saisit (The 16px Floor Rule).",
-      "Do accompagner chaque couleur de statut d'un libellé en clair (« En cours », « Terminé »).",
-      "Do donner à chaque contrôle ses états : survol, focus magenta, envoi en cours, erreur sous le champ.",
-      "Do traduire tout ce qui vient de Linear avant de l'afficher : statuts en vocabulaire de boîte aux lettres, dates en toutes lettres, markdown rendu, signature retirée."
+      "**Do** réserver le magenta d'encre (#c2185b) aux actions (The One Ink Rule).",
+      "**Do** signaler la nouveauté à l'encre noire et faire disparaître la pastille dès que la tâche est ouverte.",
+      "**Do** dire chaque nouvelle à un seul endroit en entier, et dire depuis quand Annette attend une réponse.",
+      "**Do** rester sur deux niveaux, papier crème et feuille blanche, séparés par une bordure de 1 px en #e8e3dd.",
+      "**Do** garder une colonne unique de 640 px maximum, qui fonctionne au doigt comme à la souris.",
+      "**Do** écrire au moins à 16 px tout ce qu'Annette lit ou saisit (The 16px Floor Rule).",
+      "**Do** accompagner chaque couleur de statut d'un libellé en clair (« En cours », « Terminé »).",
+      "**Do** donner à chaque contrôle ses états : survol, focus magenta, envoi en cours, erreur sous le champ.",
+      "**Do** traduire tout ce qui vient de Linear avant de l'afficher : statuts en vocabulaire de boîte aux lettres, dates en toutes lettres, markdown rendu, signature retirée."
     ],
     "donts": [
-      "Don't revenir à des pastilles pleines à texte blanc : les anciennes (ambre, gris, vert) échouaient toutes au contraste de 4,5:1.",
-      "Don't utiliser la ligne de pli (#e8e3dd) comme bordure de champ : 1,3:1, invisible.",
-      "Don't ajouter d'ombres, de dégradés ou de troisième niveau de surface.",
-      "Don't introduire une seconde couleur d'accent ni de police web sans raison produit.",
-      "Don't montrer le vocabulaire de Linear (ticket, issue, statut Linear) dans l'interface.",
-      "Don't transformer la liste en tableau, en vue en colonnes ou en écran à filtres : c'est une boîte aux lettres, pas un outil de gestion de projet."
+      "**Don't** revenir à des pastilles pleines à texte blanc : les anciennes (ambre, gris, vert) échouaient toutes au contraste de 4,5:1.",
+      "**Don't** utiliser la ligne de pli (#e8e3dd) comme bordure de champ : 1,3:1, invisible.",
+      "**Don't** ajouter d'ombres, de dégradés ou de troisième niveau de surface.",
+      "**Don't** écrire une échéance passée en rouge ou avec « en retard » : c'est le souhait d'Annette, pas une faute d'Orderic.",
+      "**Don't** remettre les noms de projet en capitales grises, ni distinguer les voix du fil par un filet coloré sur un côté.",
+      "**Don't** introduire une seconde couleur d'accent ni de police web sans raison produit.",
+      "**Don't** montrer le vocabulaire de Linear (ticket, issue, statut Linear) dans l'interface.",
+      "**Don't** transformer la liste en tableau, en vue en colonnes ou en écran à filtres : c'est une boîte aux lettres, pas un outil de gestion de projet."
     ]
   }
 }

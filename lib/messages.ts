@@ -15,6 +15,11 @@ export function cleanDescription(description: string | null | undefined): string
   return (description ?? "").replace(SIGNATURE, "").trim();
 }
 
+/** La description a-t-elle été écrite par Annette (demande déposée via l'app, donc signée) ? */
+export function descriptionIsMine(description: string | null | undefined): boolean {
+  return SIGNATURE.test(description ?? "");
+}
+
 export type Message = { id: string; fromMe: boolean; author: string; text: string; createdAt: string };
 
 export function toMessage(c: Comment): Message {

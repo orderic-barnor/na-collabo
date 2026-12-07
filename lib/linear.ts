@@ -60,6 +60,11 @@ export type Issue = {
   updatedAt: string;
   state: { name: string; type: StateType };
   project: { id: string; name: string } | null;
+  /** Dates des changements de statut (faits par Orderic dans Linear). */
+  triagedAt?: string | null;
+  startedAt?: string | null;
+  completedAt?: string | null;
+  canceledAt?: string | null;
 };
 export type Comment = { id: string; body: string; createdAt: string; user: { name: string } | null };
 
@@ -92,12 +97,37 @@ export async function getIssues(projectIds: string[]): Promise<Issue[]> {
   const d = await gql<{ issues: { nodes: Issue[] } }>(
     `query ($ids: [ID!]) {
       issues(first: 250, orderBy: updatedAt, filter: { project: { id: { in: $ids } } }) {
-        nodes { id identifier title dueDate createdAt updatedAt state { name type } project { id name } }
+        nodes {
+          id identifier title dueDate createdAt updatedAt state { name type } project { id name }
+          triagedAt startedAt completedAt canceledAt
+        }
       }
     }`,
     { ids: projectIds }
   );
   return d.issues.nodes;
+}
+
+export type RecentComment = Comment & { issueId: string };
+
+/**
+ * Messages des 30 derniers jours sur les projets partagés, en une seule requête :
+ * de quoi dire sur chaque carte qui a écrit en dernier, et alimenter « Ce qui a bougé ».
+ */
+export async function getRecentComments(projectIds: string[]): Promise<RecentComment[]> {
+  if (projectIds.length === 0) return [];
+  const since = new Date(Date.now() - 30 * 86_400_000).toISOString();
+  const d = await gql<{ comments: { nodes: (Comment & { issue: { id: string } | null })[] } }>(
+    `query ($ids: [ID!], $since: DateTimeOrDuration!) {
+      comments(first: 250, filter: { issue: { project: { id: { in: $ids } } }, createdAt: { gt: $since } }) {
+        nodes { id body createdAt user { name } issue { id } }
+      }
+    }`,
+    { ids: projectIds, since }
+  );
+  return d.comments.nodes
+    .filter((c) => c.issue)
+    .map(({ issue, ...c }) => ({ ...c, issueId: issue!.id }));
 }
 
 /**
@@ -113,6 +143,7 @@ export const getIssue = cache(async function getIssue(id: string): Promise<(Issu
       issue(id: $id) {
         id identifier title description dueDate createdAt updatedAt
         state { name type } project { id name }
+        triagedAt startedAt completedAt canceledAt
         comments(first: 100) { nodes { id body createdAt user { name } } }
       }
     }`,

@@ -79,7 +79,7 @@ export async function commentAction(_prev: FormState<CommentField>, formData: Fo
   const issueId = str(formData, "issueId");
   await requireAuth(`/tache/${issueId}`);
   const text = str(formData, "text").trim();
-  if (!text) return { fieldErrors: { text: "Ton message est vide." }, values: { text } };
+  if (!text) return { fieldErrors: { text: "Écris ton message avant de l'envoyer." }, values: { text } };
 
   try {
     await addComment(issueId, text);
