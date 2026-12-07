@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Pas de réseau · Nos tâches" };
+export const metadata: Metadata = { title: "Pas de réseau · na collabo" };
 
 /**
  * Montrée par le service worker quand il n'y a pas de réseau et que la page demandée

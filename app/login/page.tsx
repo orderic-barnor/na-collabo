@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { safeNext } from "@/lib/auth";
 import { LoginForm } from "./LoginForm";
 
-export const metadata: Metadata = { title: "Connexion · Nos tâches" };
+export const metadata: Metadata = { title: "Connexion · na collabo" };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams;

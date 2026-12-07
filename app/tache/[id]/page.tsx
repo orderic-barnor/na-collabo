@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   // Jamais de titre de tâche dans la page de quelqu'un qui n'est pas connecté.
   const t = (await isAuthed()) ? await getIssue(id).catch(() => null) : null;
-  return { title: t ? `${t.title} · Nos tâches` : "Tâche · Nos tâches" };
+  return { title: t ? `${t.title} · na collabo` : "Tâche · na collabo" };
 }
 
 export default async function TaskPage({ params, searchParams }: Props) {
