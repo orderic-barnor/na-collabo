@@ -3,3 +3,6 @@ node_modules
 .env
 .env.local
 next-env.d.ts
+
+# Cache de TypeScript (recréé à chaque vérification des types)
+tsconfig.tsbuildinfo
