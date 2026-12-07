@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T19:07:18Z",
+  "generatedAt": "2026-12-07T20:21:46Z",
   "title": "Design System: Nos tâches",
   "extensions": {
     "colorMeta": {
@@ -487,9 +487,9 @@
       "name": "Fil d'échanges",
       "kind": "custom",
       "refersTo": "message-from-me",
-      "description": "Deux voix : « Toi → Orderic » à droite sur papier chaud, « Orderic → toi » à gauche sur feuille blanche au contour plus net.",
-      "html": "<ol class=\"ds-thread\"><li class=\"ds-msg ds-them\"><p class=\"ds-h\"><strong>Orderic</strong><span class=\"ds-to\"> → toi</span> · hier à 21 h 40</p>Première version envoyée, dis-moi si le <strong>format</strong> te va.</li><li class=\"ds-msg ds-me\"><p class=\"ds-h\"><strong>Toi</strong><span class=\"ds-to\"> → Orderic</span> · aujourd'hui à 16 h 40</p>Parfait pour moi, juste <em>le logo</em> un peu plus grand.</li></ol>",
-      "css": ".ds-thread { list-style: none; margin: 0; padding: 0; max-width: 600px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-msg { max-width: 88%; border: 1px solid #e8e3dd; border-radius: 12px; padding: 10px 14px; margin: 10px 0; } .ds-them { background: #fff; border-color: #958c84; } .ds-me { margin-left: auto; background: #f3efe9; border-color: #e3dcd3; } .ds-h { margin: 0 0 4px; color: #5f5852; } .ds-h strong { color: #1d1b19; } .ds-to { color: #5f5852; }"
+      "description": "Deux voix : « Toi → Orderic » à droite sur papier chaud, « Orderic → toi » à gauche sur feuille blanche au contour plus net. Un filet « Nouveau depuis ta dernière visite » marque où reprendre.",
+      "html": "<ol class=\"ds-thread\"><li class=\"ds-sep\">Nouveau depuis ta dernière visite</li><li class=\"ds-msg ds-them\"><p class=\"ds-h\"><strong>Orderic</strong><span class=\"ds-to\"> → toi</span> · hier à 21 h 40</p>Première version envoyée, dis-moi si le <strong>format</strong> te va.</li><li class=\"ds-msg ds-me\"><p class=\"ds-h\"><strong>Toi</strong><span class=\"ds-to\"> → Orderic</span> · aujourd'hui à 16 h 40</p>Parfait pour moi, juste <em>le logo</em> un peu plus grand.</li></ol>",
+      "css": ".ds-thread { list-style: none; margin: 0; padding: 0; max-width: 600px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-msg { max-width: 88%; border: 1px solid #e8e3dd; border-radius: 12px; padding: 10px 14px; margin: 10px 0; } .ds-them { background: #fff; border-color: #958c84; } .ds-me { margin-left: auto; background: #f3efe9; border-color: #e3dcd3; } .ds-h { margin: 0 0 4px; color: #5f5852; } .ds-h strong { color: #1d1b19; } .ds-to { color: #5f5852; } .ds-sep { display: flex; align-items: center; gap: 10px; margin: 18px 0 6px; font-weight: 600; font-size: .9375rem; } .ds-sep::before, .ds-sep::after { content: ''; flex: 1; border-top: 1px solid #958c84; }"
     },
     {
       "name": "Bandeaux de message",
@@ -511,7 +511,7 @@
       "kind": "custom",
       "refersTo": "whats-new",
       "description": "Une ligne par tâche, 3 au plus, statut en complément ; pied « Tout marquer comme vu ».",
-      "html": "<section class=\"ds-wn\"><h2>Ce qui a bougé</h2><ul><li><a href=\"#\"><strong>Orderic a terminé «&nbsp;Bannière site&nbsp;»</strong><span class=\"ds-t\">aujourd'hui à 15 h 25</span></a></li><li><a href=\"#\"><strong>Orderic t'a répondu</strong> sur «&nbsp;Affiche&nbsp;»<span class=\"ds-q\">«&nbsp;Première version envoyée par mail…&nbsp;»</span><span class=\"ds-t\">hier à 22 h 25 · Orderic l'a commencée</span></a></li></ul><p class=\"ds-f\"><button class=\"ds-lb\">Tout marquer comme vu</button></p></section>",
+      "html": "<section class=\"ds-wn\"><h2>Ce qui a bougé</h2><ul><li><a href=\"#\"><strong>Orderic a terminé «&nbsp;Bannière site&nbsp;»</strong><span class=\"ds-t\">aujourd'hui à 15 h 25</span></a></li><li><a href=\"#\"><strong>Orderic t'a répondu</strong> sur «&nbsp;Affiche&nbsp;»<span class=\"ds-q\">«&nbsp;Première version envoyée par mail…&nbsp;»</span><span class=\"ds-t\">hier à 22 h 25 · commencée aujourd'hui à 13 h 25</span></a></li></ul><p class=\"ds-f\"><button class=\"ds-lb\">Tout marquer comme vu</button></p></section>",
       "css": ".ds-wn { max-width: 420px; background: #fff; border: 1px solid #e8e3dd; border-radius: 12px; padding: 4px 14px; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5; color: #1d1b19; } .ds-wn h2 { font-size: 1.0625rem; margin: 12px 0 4px; } .ds-wn ul { list-style: none; margin: 0; padding: 0; } .ds-wn li + li { border-top: 1px solid #e8e3dd; } .ds-wn a { display: block; padding: 10px 0; text-decoration: none; color: inherit; } .ds-q, .ds-t { display: block; } .ds-t { color: #5f5852; font-size: .9375rem; } .ds-f { margin: 0; border-top: 1px solid #e8e3dd; text-align: right; } .ds-lb { min-height: 44px; background: none; border: 0; padding: 10px 0; font: inherit; color: #5f5852; text-decoration: underline; cursor: pointer; }"
     },
     {

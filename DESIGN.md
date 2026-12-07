@@ -167,7 +167,7 @@ Une palette chaude de papier et d'encre, avec un seul accent saturé, plus une p
 - **Feuille blanche** (#ffffff) : le fond des cartes, de la description d'une tâche et des champs. Une feuille posée sur le papier.
 - **Encre noire** (#1d1b19) : le texte principal et les titres.
 - **Papier d'Annette** (#f3efe9, contour #e3dcd3) : le fond de ses propres messages dans le fil, et du bandeau « On a gardé ton brouillon ».
-- **Gris crayon** (#5f5852) : les métadonnées (échéance, projet), les textes d'aide, les liens secondaires (« ← Nos tâches », « + Confier ici » au repos, « Se déconnecter »). 6,6:1 sur le papier crème.
+- **Gris crayon** (#5f5852) : les métadonnées (échéance, projet), les textes d'aide, les liens secondaires. Un seul style de lien secondaire : gris et souligné au repos (« ← Nos tâches », « + Confier ici », « Se déconnecter », « Tout marquer comme vu »), magenta ou noir au survol. 6,6:1 sur le papier crème.
 - **Ligne de pli** (#e8e3dd) : les bordures décoratives (cartes, description, messages). Jamais pour un contrôle.
 - **Contour de champ** (#958c84) : la bordure des champs et du bouton « Afficher ». 3,1:1 minimum, pour qu'un champ se voie.
 
@@ -178,7 +178,7 @@ Pastilles claires à texte foncé, toutes au-dessus de 4,8:1. Le libellé suit l
 - **En cours** (#7a4a00 sur #fbecd0) : ambre.
 - **Terminée** (#1e5e3a sur #e0f0e6) : vert.
 - **Annulée** (#6b6560 sur #efece8) : gris pâle.
-- **Échéance passée** : encre noire en gras, écrite sans reproche (« Pour le 1er décembre, c'est passé »). L'échéance est le souhait d'Annette ; le rouge (#c62828) reste réservé aux erreurs de saisie.
+- **Échéance passée** : encre noire en demi-gras (500, pour ne pas rivaliser avec le titre), écrite sans reproche (« Pour le 1er décembre, c'est passé »). L'échéance est le souhait d'Annette ; le rouge (#c62828) reste réservé aux erreurs de saisie.
 
 ### Messages
 - **Confirmation** : fond #e8f5e9, bordure #c8e6c9 (« Tâche NOR-12 ajoutée »).
@@ -249,7 +249,7 @@ Net et sobre : l'information d'abord, l'accent seulement pour l'action.
 ### Status badge
 - **Style :** pastille arrondie, texte foncé en gras (600) à 0.875rem sur fond clair de la couleur du statut, sans retour à la ligne.
 - **Placement :** dans la liste, à droite du titre ; sur la page d'une tâche, sur sa propre ligne sous le titre, suivie d'une phrase qui explique le statut et de « Depuis le 3 décembre. » en meta.
-- **Aide :** « Ce que veulent dire les statuts », un `<details>` replié juste sous l'introduction de l'accueil.
+- **Aide :** « Ce que veulent dire les statuts », un `<details>` replié en bas de l'accueil, après la liste ; il explique aussi la pastille « Nouveau ».
 
 ### Task card
 - **Corner Style :** 12 px.
@@ -257,12 +257,13 @@ Net et sobre : l'information d'abord, l'accent seulement pour l'action.
 - **Internal Padding :** 12 px × 14 px.
 - **Contenu :** le titre en gras et le statut sur la première ligne ; l'échéance en meta sur la seconde ; puis une ligne d'activité, dans cet ordre de priorité :
   - « Envoyée » + « à l'instant » pour la tâche qu'Annette vient de confier ;
-  - « Nouveau » + l'heure, si la nouvelle est déjà racontée dans « Ce qui a bougé » ; sinon « Nouveau » + la phrase (« Orderic l'a prévue ») + l'heure ;
-  - « Ton message attend sa réponse · depuis 2 jours » quand le dernier mot est à Annette ;
+  - « Nouveau » + un mot-clé (« commencée », « réponse ») + l'heure, si la nouvelle est déjà racontée dans « Ce qui a bougé » ; sinon « Nouveau » + la phrase (« Orderic l'a prévue ») + l'heure ;
+  - « Ton message attend sa réponse · depuis 2 jours » quand le dernier mot est à Annette (« Ta relance… » sur une tâche close relancée, qui sort alors du repli) ;
   - « Orderic t'a répondu · heure ».
-  Pas d'identifiant Linear.
-- **Nouveau / Envoyée :** la carte prend un contour #958c84 et passe en tête de sa section. La pastille disparaît dès qu'Annette ouvre la tâche ou touche « Tout marquer comme vu ». Un appareil neuf rattrape les 7 derniers jours.
-- **Interaction :** le lien ne porte que le titre (nom court au lecteur d'écran), étiré sur toute la carte ; l'anneau de focus entoure la carte entière.
+  Pas d'identifiant Linear. Une tâche créée par Orderic porte « Ajoutée par Orderic » en meta.
+- **Ordre :** la tâche tout juste confiée, puis les nouveautés, puis ce qui attend une réponse depuis plus de 2 jours, puis les échéances. Les projets vivants passent avant les projets vides.
+- **Nouveau / Envoyée :** la carte prend un contour #958c84 et passe en tête de sa section. La pastille disparaît dès qu'Annette ouvre la tâche ou touche « Tout marquer comme vu ». Ce qui précède le dernier message d'Annette n'est jamais « Nouveau » (déduit de Linear, valable sur tous ses appareils) ; un appareil neuf rattrape les 7 derniers jours.
+- **Interaction :** le lien ne porte que le titre (nom court au lecteur d'écran), étiré sur toute la carte, et il est décrit par le statut, l'échéance et la nouvelle (`aria-describedby`) ; l'anneau de focus entoure la carte entière.
 - **Survol :** la bordure fonce et le titre se souligne.
 
 ### Inputs / Fields
@@ -271,22 +272,24 @@ Net et sobre : l'information d'abord, l'accent seulement pour l'action.
 - **Zone de texte :** 110 px de hauteur minimum, redimensionnable verticalement.
 - **Focus :** anneau magenta de 3 px.
 - **Erreur :** bordure rouge et message rouge en gras sous le champ (aria-invalid, aria-describedby), le focus va au premier champ fautif. Un bandeau en tête de formulaire seulement pour une panne. La saisie n'est jamais effacée.
-- **Brouillon :** gardé sur l'appareil, même après « Finir plus tard ». Au retour, un bandeau papier d'Annette : « On a gardé ton brouillon. Effacer » (et « Il était pour « LBA ». Le remettre dans ce projet » si elle arrive par un autre projet). « Effacer » laisse 8 secondes pour « Annuler ».
+- **Brouillon :** gardé sur l'appareil, même après « Finir plus tard ». Au retour, un bandeau papier d'Annette : « On a gardé ton brouillon. Effacer » (et « Il était pour « LBA ». Le remettre dans ce projet » si elle arrive par un autre projet). « Effacer » (à droite, à 16 px de toute autre action) laisse 8 secondes pour « Annuler ». Si le brouillon était pour un autre projet que le lien suivi, aucun projet n'est coché : Annette choisit.
 - **Choix du projet :** jusqu'à 4 projets, des boutons radio visibles en feuilles de 48 px (contour noir et gras pour le choix fait) ; au-delà, une liste déroulante.
 
 ### Notices
 - **Style :** bandeau à coins de 10 px, marges intérieures de 10 px × 14 px, 12 px au-dessus et en dessous. Vert pour une confirmation, rouge pour une erreur.
 
 ### Message (fil d'échanges)
-- **Première lettre :** la demande elle-même ouvre le fil (« Toi → Orderic · la demande, 29 novembre à 12 h 06 »), sur le papier de celui qui l'a écrite.
+- **Première lettre :** la demande elle-même ouvre le fil (« Toi → Orderic · la demande, 29 novembre à 12 h 06 ») ; pour une tâche d'Orderic, « Orderic · la note de départ », sans flèche.
+- **Reprise :** un filet « Nouveau depuis ta dernière visite » précède le premier message d'Orderic non lu, et la page s'y place à l'ouverture.
+- **Fin de page :** la référence NOR en meta, puis « ← Revenir à nos tâches ».
 - **Signature :** la pièce qui incarne la boîte aux lettres. Deux voix : « Toi » à droite sur papier #f3efe9 (contour #e3dcd3), « Orderic » à gauche sur feuille blanche au contour plus net (#958c84), 88 % de la largeur au maximum.
 - **En-tête :** l'auteur en gras et le sens de l'envoi en gris (« Toi → Orderic », « Orderic → toi »), puis « aujourd'hui à 14 h 05 », « hier à 9 h 30 » ou « 4 décembre à 9 h 30 ».
 - **Attente :** sous le dernier message d'Annette d'une tâche ouverte, en meta alignée à droite : « Pas encore de réponse d'Orderic, depuis 3 heures. »
 - **Corps :** markdown rendu (gras, italique, listes, liens magenta ouverts dans un nouvel onglet). Une adresse collée telle quelle s'affiche raccourcie (« drive.google.com/… »), l'adresse complète en infobulle.
 
 ### Ce qui a bougé
-- **Style :** une feuille blanche en tête de l'accueil, titre « Ce qui a bougé », 3 lignes au plus (une par tâche) séparées par la ligne de pli, puis un pied : « Et n autres tâches, marquées « Nouveau » plus bas » et « Tout marquer comme vu ».
-- **Ligne :** la phrase en gras sur 2 lignes au plus (« Orderic a commencé « Affiche… » », « Orderic t'a répondu » + extrait de 60 caractères, sur une ligne au téléphone), l'heure en meta et, si besoin, le statut en complément (« · Orderic l'a commencée »). Le lien porte la phrase, étiré sur toute la ligne.
+- **Style :** une feuille blanche en tête de l'accueil, titre « Ce qui a bougé », 3 lignes au plus (une par tâche) séparées par la ligne de pli, puis un pied : « Et n autres tâches, marquées « Nouveau » plus bas » (ou « dans les tâches terminées ou annulées ») et « Tout marquer comme vu ». Ce dernier s'annonce (« C'est noté, tout est marqué comme vu. Annuler ») et se rattrape pendant 8 secondes.
+- **Ligne :** la phrase en gras sur 2 lignes au plus (« Orderic a commencé « Affiche… » », « Orderic t'a répondu » + extrait de 60 caractères, sur une ligne au téléphone), l'heure du message en meta et, si besoin, le statut en complément avec sa propre heure (« · commencée aujourd'hui à 16 h 21 »). Les titres cités sont coupés au mot (42 caractères) pour garder leur guillemet fermant. Le lien porte la phrase, étiré sur toute la ligne.
 - **Vide :** une phrase en meta à la place : « Rien de neuf pour l'instant. Quand Orderic avance sur une tâche ou te répond, tu le verras ici, en haut. »
 
 ### Aide et confirmations
