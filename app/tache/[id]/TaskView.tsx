@@ -2,7 +2,15 @@ import Link from "next/link";
 import type { Comment, Issue } from "@/lib/linear";
 import { commentDraftKey } from "@/lib/forms";
 import { cleanDescription, descriptionIsMine, toMessage } from "@/lib/messages";
-import { STATUS, dueLabel, formatDateTime, formatDay, isOpen, statusSince, waitingFor } from "@/lib/status";
+import {
+  STATUS,
+  dueLabel,
+  formatDateTime,
+  formatDay,
+  isOpen,
+  statusSince,
+  waitingFor,
+} from "@/lib/status";
 import { FlashCleanup } from "../../ui/FlashCleanup";
 import { RichText } from "../../ui/RichText";
 import { CommentForm } from "./CommentForm";
@@ -37,7 +45,10 @@ export function TaskView({
   const firstNew =
     readUntil === undefined
       ? -1
-      : messages.findIndex((m, i) => i > lastMineIdx && !m.fromMe && Date.parse(m.createdAt) > readUntil);
+      : messages.findIndex(
+          (m, i) =>
+            i > lastMineIdx && !m.fromMe && Date.parse(m.createdAt) > readUntil,
+        );
 
   return (
     <>
@@ -54,81 +65,106 @@ export function TaskView({
         <span className={`badge ${s.cls}`}>{s.label}</span>
         <span>
           {s.explain}
-          {since && t.state.type !== "triage" && <span className="meta"> Depuis {formatDay(since)}.</span>}
+          {since && t.state.type !== "triage" && (
+            <span className="meta"> Depuis {formatDay(since)}.</span>
+          )}
         </span>
       </div>
       <p className="meta">
-        {t.project?.name} · {mine === false ? "ajoutée par Orderic" : "confiée"} {formatDay(t.createdAt)}
+        {t.project?.name} · {mine === false ? "ajoutée par Orderic" : "confiée"}{" "}
+        {formatDay(t.createdAt)}
         {due && (
           <>
             {" · "}
-            <span className={due.late ? "late" : ""}>{due.text.charAt(0).toLowerCase() + due.text.slice(1)}</span>
+            <span className={due.late ? "late" : ""}>
+              {due.text.charAt(0).toLowerCase() + due.text.slice(1)}
+            </span>
           </>
         )}
       </p>
 
-      <h2>Échanges</h2>
-      <ol className="thread">
-        {/* La demande elle-même ouvre le fil : c'est la première lettre. */}
-        {description ? (
-          <li className={`message ${mine ? "from-me" : "from-them"}`}>
-            <p className="message-head">
-              {mine ? (
-                <>
-                  <strong>Toi</strong>
-                  <span className="to"> → Orderic</span> · la demande, {formatDateTime(t.createdAt)}
-                </>
-              ) : (
-                <>
-                  <strong>Orderic</strong> · la note de départ, {formatDateTime(t.createdAt)}
-                </>
-              )}
-            </p>
-            <RichText>{description}</RichText>
-          </li>
-        ) : (
-          <li className="thread-note meta">
-            {mine ? `Demande sans détails, confiée ${formatDay(t.createdAt)}.` : `Ajoutée par Orderic ${formatDay(t.createdAt)}, sans détails.`}
-          </li>
-        )}
-        {messages.map((m, i) => [
-          i === firstNew && (
-            <li key="nouveau" id="nouveau" className="thread-new">
-              <span>Nouveau depuis ta dernière visite</span>
+      <section className="panel" aria-labelledby="echanges">
+        <h2 id="echanges">Échanges</h2>
+        <ol className="thread">
+          {/* La demande elle-même ouvre le fil : c'est la première lettre. */}
+          {description ? (
+            <li className={`message ${mine ? "from-me" : "from-them"}`}>
+              <p className="message-head">
+                {mine ? (
+                  <>
+                    <strong>Toi</strong>
+                    <span className="to"> → Orderic</span> · la demande,{" "}
+                    {formatDateTime(t.createdAt)}
+                  </>
+                ) : (
+                  <>
+                    <strong>Orderic</strong> · la note de départ,{" "}
+                    {formatDateTime(t.createdAt)}
+                  </>
+                )}
+              </p>
+              <RichText>{description}</RichText>
             </li>
-          ),
-          <li
-            key={m.id}
-            className={`message ${m.fromMe ? "from-me" : "from-them"}`}
-            id={i === last ? "dernier-message" : undefined}
-          >
-            <p className="message-head">
-              <strong>{m.author}</strong>
-              <span className="to">{m.fromMe ? " → Orderic" : " → toi"}</span> · {formatDateTime(m.createdAt)}
-            </p>
-            <RichText>{m.text}</RichText>
-          </li>,
-        ])}
-      </ol>
-      {firstNew >= 0 && !envoye && <ScrollToNew id="nouveau" />}
-      {waiting && !envoye && (
-        <p className="meta waiting">
-          {awaiting?.relaunched ? "Ta relance n'a pas encore de réponse d'Orderic" : "Pas encore de réponse d'Orderic"}, {waiting}.
-        </p>
-      )}
+          ) : (
+            <li className="thread-note meta">
+              {mine
+                ? `Demande sans détails, confiée ${formatDay(t.createdAt)}.`
+                : `Ajoutée par Orderic ${formatDay(t.createdAt)}, sans détails.`}
+            </li>
+          )}
+          {messages.map((m, i) => [
+            i === firstNew && (
+              <li key="nouveau" id="nouveau" className="thread-new">
+                <span>Nouveau depuis ta dernière visite</span>
+              </li>
+            ),
+            <li
+              key={m.id}
+              className={`message ${m.fromMe ? "from-me" : "from-them"}`}
+              id={i === last ? "dernier-message" : undefined}
+            >
+              <p className="message-head">
+                <strong>{m.author}</strong>
+                <span className="to">
+                  {m.fromMe ? " → Orderic" : " → toi"}
+                </span>{" "}
+                · {formatDateTime(m.createdAt)}
+              </p>
+              <RichText>{m.text}</RichText>
+            </li>,
+          ])}
+        </ol>
+        {firstNew >= 0 && !envoye && <ScrollToNew id="nouveau" />}
+        {waiting && !envoye && (
+          <p className="meta waiting">
+            {awaiting?.relaunched
+              ? "Ta relance n'a pas encore de réponse d'Orderic"
+              : "Pas encore de réponse d'Orderic"}
+            , {waiting}.
+          </p>
+        )}
 
-      {envoye && (
-        <>
-          <div className="notice" role="status">
-            Ton message est envoyé. Orderic le verra dans sa liste.
-          </div>
-          <FlashCleanup params={["envoye"]} drafts={[commentDraftKey(t.id)]} />
-        </>
-      )}
+        {envoye && (
+          <>
+            <div className="notice" role="status">
+              Ton message est envoyé. Orderic le verra dans sa liste.
+            </div>
+            <FlashCleanup
+              params={["envoye"]}
+              drafts={[commentDraftKey(t.id)]}
+            />
+          </>
+        )}
 
-      <CommentForm issueId={t.id} closedAs={isOpen(t.state.type) ? undefined : s.label.toLowerCase()} />
+        <CommentForm
+          issueId={t.id}
+          closedAs={isOpen(t.state.type) ? undefined : s.label.toLowerCase()}
+        />
+      </section>
 
-      <p className="ref">Si tu en parles à Orderic, c'est la tâche {t.identifier}.</p>
+      <p className="ref">
+        Si tu en parles à Orderic, c'est la tâche {t.identifier}.
+      </p>
       <p>
         <Link href="/" className="back">
           ← Revenir à nos tâches

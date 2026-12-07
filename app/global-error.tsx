@@ -4,14 +4,14 @@
  * Filet de sécurité si la mise en page elle-même plante : la feuille de style peut manquer,
  * donc les couleurs du système sont reprises ici en ligne. Même voix que app/error.tsx.
  */
-const ink = "#1d1b19";
-const muted = "#5f5852";
-const magenta = "#c2185b";
+const navy = "#0e1c36";
+const muted = "#b8c3d9";
+const yellow = "#ffc928";
 
 export default function GlobalError({ reset }: { error: Error; reset: () => void }) {
   return (
     <html lang="fr">
-      <body style={{ margin: 0, background: "#faf8f5", color: ink, font: "16px/1.5 system-ui, -apple-system, sans-serif" }}>
+      <body style={{ margin: 0, background: navy, color: "#fff", font: "16px/1.5 system-ui, -apple-system, sans-serif" }}>
         <main style={{ maxWidth: 640, margin: "0 auto", padding: "20px 16px 60px" }}>
           <h1 style={{ fontSize: "1.4rem", lineHeight: 1.3, margin: "0 0 6px" }}>Ça ne répond pas</h1>
           <p>
@@ -26,9 +26,9 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
                 minHeight: 44,
                 padding: "10px 16px",
                 font: "inherit",
-                fontWeight: 600,
-                color: "#fff",
-                background: magenta,
+                fontWeight: 700,
+                color: navy,
+                background: yellow,
                 border: 0,
                 borderRadius: 10,
                 cursor: "pointer",

@@ -10,7 +10,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     <>
       <h1>Nos tâches</h1>
       <p className="lead">Entre le code d'accès qu'Orderic t'a donné. Tu n'auras pas à le retaper avant plusieurs mois sur cet appareil.</p>
-      <LoginForm next={safeNext(next)} />
+      <div className="panel">
+        <LoginForm next={safeNext(next)} />
+      </div>
     </>
   );
 }

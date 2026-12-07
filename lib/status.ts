@@ -129,3 +129,13 @@ export function statusSince(t: {
     default: return t.createdAt;
   }
 }
+
+/** Échéance courte pour la colonne « Pour le » : « 20 déc. », « 1er déc. », avec l'année si elle diffère. */
+export function formatDateShort(d: string | null) {
+  if (!d) return null;
+  const date = new Date(`${d.slice(0, 10)}T12:00:00Z`);
+  const sameYear = d.slice(0, 4) === parisDay().slice(0, 4);
+  return premier(
+    date.toLocaleDateString("fr-FR", { timeZone: TZ, day: "numeric", month: "short", ...(sameYear ? {} : { year: "2-digit" }) })
+  );
+}

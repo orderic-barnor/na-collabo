@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { Issue } from "@/lib/linear";
 import type { Activity } from "@/lib/activity";
-import { STATUS, dueLabel, formatDateTime, waitingFor } from "@/lib/status";
+import { STATUS, dueLabel, formatDateShort, formatDateTime, waitingFor } from "@/lib/status";
 
 /**
- * Une tâche dans la liste. Le lien ne porte que le titre (nom court au lecteur d'écran),
- * mais sa zone cliquable couvre toute la carte.
- *  - `inSummary` : la nouvelle est déjà racontée dans « Ce qui a bougé » ; la carte ne la répète pas.
- *  - `justSent` : la tâche qu'Annette vient de confier, repérable dans la liste.
+ * Une tâche, comme une ligne du tableau des départs : titre · pour le · statut, puis une ligne de suivi.
+ * Le lien ne porte que le titre (nom court au lecteur d'écran) mais sa zone couvre toute la ligne.
+ *  - `inSummary` : la nouvelle est déjà racontée dans « Ce qui a bougé » ; la ligne ne la répète pas.
+ *  - `justSent` : la tâche qu'Annette vient de confier.
  */
 export function TaskCard({
   t,
@@ -27,49 +27,59 @@ export function TaskCard({
   const waiting = activity?.waitingSince ? waitingFor(activity.waitingSince) : null;
   const marked = activity?.isNew || justSent;
 
+  // Ligne de suivi : la plus utile d'abord.
+  let follow: React.ReactNode = null;
+  if (justSent) {
+    follow = (
+      <>
+        <span className="badge new">Envoyée</span> à l'instant
+      </>
+    );
+  } else if (news) {
+    follow = (
+      <>
+        {/* Le statut qui vient de changer porte déjà son cadre jaune : pas de deuxième signal. */}
+        {!activity?.statusChanged && <span className="badge new">Nouveau</span>}
+        {activity?.statusChanged && "Nouveau :"}
+        {inSummary ? ` ${news.short} · ` : ` ${news.text} · `}
+        <span className="nowrap">{formatDateTime(news.at)}</span>
+      </>
+    );
+  } else if (waiting) {
+    follow = `${activity?.relaunched ? "Ta relance" : "Ton message"} attend sa réponse · ${waiting}`;
+  } else if (last) {
+    follow = (
+      <>
+        {last.fromMe ? "Ton dernier message · " : `${last.author} t'a répondu · `}
+        <span className="nowrap">{formatDateTime(last.createdAt)}</span>
+      </>
+    );
+  }
+  const notes = [due?.late ? "C'est passé" : null, t.viaRequester === false ? "Ajoutée par Orderic" : null].filter(Boolean);
+
   return (
-    <article className={marked ? "card is-new" : "card"}>
-      <div className="row">
-        <Link className="card-title stretched" href={`/tache/${t.id}`} aria-describedby={`${t.id}-infos`}>
-          {t.title}
-        </Link>
-        <span className={`badge ${s.cls}`}>{s.label}</span>
-      </div>
+    <article className={marked ? "task is-new" : "task"}>
+      <Link className="task-title stretched" href={`/tache/${t.id}`} aria-describedby={`${t.id}-infos`}>
+        {t.title}
+      </Link>
+      <span className={due?.late ? "task-due late" : "task-due"} aria-hidden="true">
+        {formatDateShort(t.dueDate) ?? "—"}
+      </span>
+      <span className="task-status" aria-hidden="true">
+        <span className={`badge ${s.cls}${activity?.statusChanged ? " flip" : ""}`}>{s.label}</span>
+      </span>
+      {(follow || notes.length > 0) && (
+        <span className="task-follow meta">
+          {notes.length > 0 && <span className="task-notes">{notes.join(" · ")}</span>}
+          {follow && <span>{follow}</span>}
+        </span>
+      )}
       {/* Lu par le lecteur d'écran après le titre : statut, échéance, nouvelle ou attente. */}
       <span id={`${t.id}-infos`} className="visually-hidden">
         {s.label}
         {due ? `, ${due.text}` : ""}
         {justSent ? ", envoyée à l'instant" : news ? `, nouveau : ${news.text}` : waiting ? `, ton message attend sa réponse ${waiting}` : ""}
       </span>
-      {(due || t.viaRequester === false) && (
-        <div className="meta">
-          {due && <span className={due.late ? "late" : undefined}>{due.text}</span>}
-          {due && t.viaRequester === false && " · "}
-          {t.viaRequester === false && "Ajoutée par Orderic"}
-        </div>
-      )}
-      {justSent ? (
-        <div className="meta last-message">
-          <span className="badge new">Envoyée</span> à l'instant
-        </div>
-      ) : news ? (
-        <div className="meta last-message">
-          <span className="badge new">Nouveau</span>
-          {inSummary ? ` ${news.short} · ` : ` ${news.text} · `}
-          <span className="nowrap">{formatDateTime(news.at)}</span>
-        </div>
-      ) : (
-        last && (
-          <div className="meta last-message">
-            {last.fromMe
-              ? waiting
-                ? `${activity?.relaunched ? "Ta relance" : "Ton message"} attend sa réponse · ${waiting}`
-                : "Ton dernier message · "
-              : `${last.author} t'a répondu · `}
-            {!waiting && <span className="nowrap">{formatDateTime(last.createdAt)}</span>}
-          </div>
-        )
-      )}
     </article>
   );
 }

@@ -23,11 +23,13 @@ export default async function NewTask({ searchParams }: { searchParams: Promise<
       </p>
       <h1>Confier une tâche</h1>
       <p className="lead">Orderic la recevra tout de suite dans sa liste.</p>
-      <NewTaskForm
-        projects={projects.map(({ id, name }) => ({ id, name }))}
-        today={todayInParis()}
-        defaultProjectId={defaultProjectId}
-      />
+      <div className="panel">
+        <NewTaskForm
+          projects={projects.map(({ id, name }) => ({ id, name }))}
+          today={todayInParis()}
+          defaultProjectId={defaultProjectId}
+        />
+      </div>
     </>
   );
 }
